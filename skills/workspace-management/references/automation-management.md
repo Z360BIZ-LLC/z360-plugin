@@ -87,7 +87,7 @@ Use the lowest mode that can handle the task. Raise it when the automation must 
 
 Use this sequence for every automation request.
 
-1. Decide whether an automation is the right product object. Use a skill for a reusable procedure, a wakeup to resume this thread, a reminder to tell a teammate to act later, a ticket to own work beyond the conversation, and a note to record what happened. Use an automation only when the work must start on a schedule or application event.
+1. Decide whether an automation is the right product object. Use a skill for a reusable procedure, a reminder to tell a teammate to act later, a ticket to own work beyond the conversation, and a note to record what happened. Use an automation only when the work must start on a schedule or application event.
 2. Define the outcome and boundary. Identify what starts the run, which records or contacts it may affect, what success means, what actions are allowed, when it must stop, when a human must take over, and how it handles missing, duplicate, stale, or already complete records.
 3. Search existing automations before creating one. Check title, type, ownership, status, trigger source, schedule, and instructions for duplicates or overlapping runs. Follow pagination before claiming that no matching automation exists.
 4. Choose the type and discover current configuration. Use a schedule for time-based work or a trigger for a Z360 or connected-application event. For a trigger, select one option row and fetch its configuration schema. For a schedule, read the presets and confirm the user's timezone and recurrence.

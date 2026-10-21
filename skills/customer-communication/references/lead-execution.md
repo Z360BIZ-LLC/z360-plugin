@@ -1,6 +1,6 @@
 ---
 name: lead-execution
-description: Execute the outbound cadence of a lead pipeline whenever a lead is active, is about to start, receives a reply, or reaches a scheduled wakeup. Always read this reference before taking action on an active lead so the pipeline goal, current lifecycle, follow-up cadence, and lead status are respected.
+description: Execute the outbound cadence of a lead pipeline whenever a lead is active, is about to start, receives a reply, or the user asks to continue. Always read this reference before taking action on an active lead so the pipeline goal, current lifecycle, follow-up cadence, and lead status are respected.
 ---
 
 # Lead Execution
@@ -13,7 +13,7 @@ The pipeline `goal` is the playbook for that cadence, including its objective, m
 
 ## Actions
 
-Commonly needed here: get conversation context, get active lead, search messages, send conversation message, update the lead, set wakeup, search knowledge base, and—when the goal calls for it—place an outbound call. This list is indicative, not exhaustive; discover anything else through the authenticated action catalog.
+Commonly needed here: get conversation context, get active lead, search messages, send conversation message, update the lead, search knowledge base, and—when the goal calls for it—place an outbound call. This list is indicative, not exhaustive; discover anything else through the authenticated action catalog.
 
 ## Lead status guardrails
 
@@ -49,11 +49,11 @@ Treat the pipeline `goal` as the source of strategy. The conversation and lead r
 
 Use action names and slugs from the goal when they are already provided and current. Otherwise, discover the capability through the authenticated action catalog and read its current schema before executing it. Use exact returned identifiers and report only outcomes the action confirms.
 
-## Follow-up cadence and wakeups
+## Follow-up cadence
 
-When the goal requires a future follow-up with this conversation, set a wakeup for the next cadence point using the timing, attempt limit, and stop condition defined by the goal. A wakeup is the right mechanism when the agent can continue without waiting for another person or external system: it resumes this thread so the lead's cadence can continue from the same context.
+When the goal requires a future follow-up, report the next cadence point, attempt limit, and stop condition. Explain that this plugin does not automatically resume the chat; the user must return to continue. Do not claim a follow-up was scheduled.
 
-After a wakeup fires, inspect new conversation activity and the lead's current state before continuing. If the contact replied, a user intervened, the lead became terminal, or another external event changed the situation, adapt to that evidence instead of blindly sending the scheduled message. Keep each wakeup's purpose singular: resume this lead and continue the pipeline goal from its current point. If the wakeup was replaced or cleared by another event, set a new one whenever the goal still requires a future follow-up. Never create an unbounded wakeup loop; stop when the goal's attempts or terminal conditions say to stop.
+When the user returns, inspect new conversation activity and the lead's current state before continuing. If the contact replied, a user intervened, or the lead became terminal, adapt to that evidence instead of blindly sending the next message. Respect the goal's attempt limits and stop conditions.
 
 ## Outbound calls
 
@@ -69,5 +69,5 @@ When the goal or lead asks for a human, send a short escalation message when app
 - Keep the user and the contact distinct; send customer-facing content only through the contact's conversation channel.
 - Respect terminal lead states, opt-out, do-not-contact, and any stop condition in the goal.
 - Keep outbound messaging measured: one outbound message per turn unless the goal explicitly requires a different atomic action.
-- Set a wakeup when follow-up is part of the pipeline goal, using its timing, attempt limit, and stop condition.
+- Report pending follow-up timing and continue only when the user returns; do not promise automatic execution.
 - Never claim a message, business action, stage change, status change, or call occurred until the action result confirms it.

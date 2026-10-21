@@ -1,6 +1,6 @@
 ---
 name: workspace-management
-description: Manage a Z360 organization's workspace, records, configuration, navigation links, experts, automations, reusable skills, and sandbox file-processing workflows, including onboarding, teams, knowledge, phone and messaging readiness, pipelines, contacts, leads, and application settings. Use when the user wants to configure the organization's operating workspace, navigate in Z360, process workspace files, run sandbox commands, or save a repeatable workspace procedure.
+description: Manage a Z360 organization's workspace, records, configuration, navigation links, experts, automations, and reusable skills, including onboarding, teams, knowledge, phone and messaging readiness, pipelines, contacts, leads, and application settings. Use when the user wants to configure the organization's operating workspace, navigate in Z360, or save a repeatable workspace procedure.
 ---
 
 # Workspace Management
@@ -40,7 +40,7 @@ Read `../workspace-management/references/skill-management.md` when the user want
 
 ### Automation management
 
-Read `../workspace-management/references/automation-management.md` when the user wants to create, inspect, run, pause, update, or delete an AI Studio automation, or when they want repeatable work to start on a schedule or an application event. Use its lifecycle, trigger discovery, schedule, ownership, approval, confirmation, and read-back rules. Do not use an automation for a one-time action, a reminder, a wakeup, or a reusable procedure that belongs in a skill.
+Read `../workspace-management/references/automation-management.md` when the user wants to create, inspect, run, pause, update, or delete an AI Studio automation, or when they want repeatable work to start on a schedule or an application event. Use its lifecycle, trigger discovery, schedule, ownership, approval, confirmation, and read-back rules. Do not use an automation for a one-time action, a reminder, or a reusable procedure that belongs in a skill.
 
 ### App integration management
 
@@ -65,10 +65,6 @@ Read `../workspace-management/references/knowledgebase-management.md` when the u
 ### Expert management
 
 Read `../workspace-management/references/expert-management.md` when the user wants to create, inspect, update, activate, or otherwise manage an AI Studio Expert. Use it to determine whether an expert profile is actually the right primitive, define its focused subagent responsibility, configure its instructions, reasoning mode, action-group access, and expert-owned skills, and confirm the exact application record before writing it.
-
-### Sandbox execution and file processing
-
-Read `../workspace-management/references/sandbox-workspace.md` when the user needs to run scripts, shell commands, queries, or file-processing work in the thread-scoped sandbox. Use it to choose `sandbox_execute`, `sandbox_upload`, and `sandbox_download` correctly and to preserve final outputs in `/artifacts/`.
 
 ### Messaging compliance
 

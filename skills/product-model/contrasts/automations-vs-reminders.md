@@ -6,6 +6,6 @@ A **reminder** prompts a teammate to act later.
 
 ## Boundary
 
-An automation is unattended agent behavior with a trigger contract. A reminder is a human follow-up record. A one-time return to the current agent thread is a wakeup, not either object.
+An automation is unattended agent behavior with a trigger contract. A reminder is a human follow-up record. Returning to this plugin chat requires the user to continue the conversation; it is not an automation or reminder.
 
 Related definitions, only if needed: [automations](../references/automations.md) and [notes and reminders](../references/notes-and-reminders.md).

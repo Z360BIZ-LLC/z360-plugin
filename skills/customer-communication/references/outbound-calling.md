@@ -16,7 +16,7 @@ The goal you write **is a compact skill delivered by value.** It uses the same
 plan in one short document that rides *with* this call instead of being stored and
 picked from a catalog.
 
-Place the call by calling the **outbound-call action** (in the **"Z360"** group of the action catalog) with three things: `from_number` (an active org phone number to call from), `to_number` (the US number to call), and `goal` (the full `SKILL.md` you write). Never call it until the goal is complete and confirmed. And the job isn't done when you dial — the call runs for minutes, so you set a wakeup, wait, then read the outcome and act on it (§8–§9).
+Place the call by calling the **outbound-call action** (in the **"Z360"** group of the action catalog) with three things: `from_number` (an active org phone number to call from), `to_number` (the US number to call), and `goal` (the full `SKILL.md` you write). Never call it until the goal is complete and confirmed. And the job isn't done when you dial — the call runs for minutes, so report it as started and read the outcome when the user returns (§8–§9).
 
 ## 1. Know how you got here
 
@@ -132,14 +132,14 @@ Call the **outbound-call action** (in the **"Z360"** group; resolve it via the c
 
 It returns a **`conversation_id`** and a `message_id`. **Hold onto the `conversation_id`** — you need it to follow the call (§8). If it comes back rejected (org or app **concurrency limit reached**, or billing blocked), that call did **not** start: surface it plainly and **do not silently retry.**
 
-## 8. Wait for the call to finish
+## 8. Check the call when the user returns
 
-The call runs on its own and takes minutes. **Don't block on it and don't loop in one turn** — set a wakeup, end your turn, and check back. A wakeup is a timer on this thread: when it fires you get a fresh turn here with all of this context intact.
+The call runs independently and may take minutes. After placing it, report that it started, retain the returned conversation and message IDs, and tell the user they can ask for its outcome later. Do not promise an automatic follow-up or repeatedly poll in one turn.
 
-1. **Right after placing the call,** leave one line a future turn will understand — e.g. *"Call placed to Marcus (conversation 90210); I'll check the outcome shortly."* Then call **`set-wakeup`** with `minutes: 2` and end the turn. (You don't need to re-read this skill when you wake — your note and the `conversation_id` in the thread are enough.)
-2. **When the wakeup fires,** check whether the call is over. Read the call's message with **`search-messages`**, scoped to this call: pass `filters.conversation_id` = the conversation id from step 7 and `filters.type` = `["phone_call"]`, with `per_page` 1. The outbound call created a fresh one-message conversation, so that returns the call's message. Read its **`metadata.outbound_tool_resolved_at`**:
-   - **empty / null** → the call is **still going.** Call `set-wakeup` again with a slightly longer gap than last time (3 minutes, then 4, then 5…) and end the turn. **Give up after about six checks / ~20 minutes total** — then report that you couldn't confirm the outcome rather than waking forever.
-   - **a timestamp** → the call is **over.** Go to §9.
+When the user asks for the result, read the call's message with **`search-messages`**, scoped to the returned conversation ID and `filters.type` = `["phone_call"]`, with `per_page` 1. Inspect **`metadata.outbound_tool_resolved_at`**:
+
+- **empty / null** → the call is still running. Report that its outcome is not yet available.
+- **a timestamp** → the call is over. Continue to §9.
 
 ## 9. Read the outcome and act
 
@@ -149,7 +149,7 @@ With the call over, read the result off that same phone-call message (via `searc
 - **`metadata.transcript`** — the turn-by-turn transcript, if you need detail beyond the summary.
 - **`metadata.is_voicemail`**, **`metadata.client_picked_up`**, **`metadata.received_by_label`** — whether a person answered, it went to voicemail, or no one picked up.
 
-**The summary and transcript are written by a different step than the "call over" flag, so they can lag a little.** If `outbound_tool_resolved_at` is set but `summary` / `transcript` are still empty, set one more short wakeup (a minute or two) and read again before concluding.
+**The summary and transcript are written by a different step than the "call over" flag, so they can lag a little.** If `outbound_tool_resolved_at` is set but `summary` / `transcript` are still empty, report that the call ended but its summary is still pending. Read it again when the user asks; do not infer the outcome.
 
 Then act on what you learned, judging it against the goal's `flow` and stop condition:
 

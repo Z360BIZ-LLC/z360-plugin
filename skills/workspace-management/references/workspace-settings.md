@@ -255,7 +255,7 @@ Read `../workspace-management/references/a2p-10dlc.md` for the dedicated complia
 - Appearance: `livechat_theme` with `light` or `dark`, `livechat_brand_color` as `#RRGGBB`, and nullable `livechat_brand_foreground_color` using the current `Color::DARK` or `Color::LIGHT` values, currently `#111316` or `#F7F8FA` (`null` restores automatic contrast).
 - Conversation: `livechat_notice_type` with `simple` or `alert`, `livechat_notice_message` up to 160 characters, and `livechat_default_assignees`, which replaces the whole assignee list (IDs from the current organization; `0` is the AI agent).
 
-To show the widget, call common `render-ui` with `component: live_chat_widget` and empty `props`. Render it after every successful update so the user can review the saved widget.
+After every successful update, read the live chat settings again and summarize the saved values. Use `get-navigable-routes` to share a verified Live Chat settings link when available so the user can preview the widget in Z360.
 
 ### Inquiry pipelines
 

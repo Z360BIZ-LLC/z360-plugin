@@ -5,7 +5,7 @@ description: Use when the user wants to discover app integrations and their acti
 
 # App integration management
 
-Read `../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Use the authenticated Z360 action catalog for discovery and removal, and common `render-ui` for setup. The live tool schemas and `list-ui-components` output are authoritative.
+Read `../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Use the authenticated Z360 action catalog for discovery and removal, and guide the user to Z360 for setup. The live tool schemas are authoritative.
 
 ## Choose app integration or email account
 
@@ -28,20 +28,9 @@ Both tools accept optional `query`, `page`, `per_page`, and `includes: ["total_c
 
 ## Open app setup
 
-Call common `render-ui` with the exact integration ID returned by discovery:
+Use `get-navigable-routes` to find the relevant Z360 setup page. Share only a returned URL and ask the user to complete authorization or setup there. If no suitable route is available, direct the user to AI Studio in Z360 without inventing a URL.
 
-```json
-{
-  "component": "integration",
-  "props": {
-    "integration_id": "<id returned by search-integrations>"
-  }
-}
-```
-
-Only this UI component expects `integration_id` as a string. Convert a numeric pre-built integration ID to a string for rendering; keep it numeric for the catalog search tools.
-
-Tell the user the connection panel is open and they should complete authorization or setup. Rendering a card does not establish a connection. Verify the resulting configured group with `search-action-groups` before using it, resolving the correct account and ownership if several match.
+After the user finishes, verify the configured group with `search-action-groups`, resolving the correct account and ownership if several match. A link alone does not establish a connection.
 
 ## Custom API and custom MCP
 
@@ -52,7 +41,7 @@ Their `configuration_fields` list describes the existing setup form:
 - Custom API: `name`, `description`, `authentication`, `headers`, `method`, `endpoint`, `arguments`.
 - Custom MCP: `name`, `ownership`, `server_url`, `transport`, `authentication`, `headers`, `tools`.
 
-These are field names, not an input schema with required flags or allowed values. Open the existing form with `render-ui` using the returned builder ID. The user chooses authentication during setup. Do not send builder IDs to the numeric catalog search tools; custom builders have no pre-connection catalog. After setup, discover their configured groups and actions with `search-action-groups` and `search-actions`.
+These are field names, not an input schema with required flags or allowed values. Direct the user to the corresponding builder in Z360 using a verified navigation link when available. The user chooses authentication during setup. Do not send builder IDs to the numeric catalog search tools; custom builders have no pre-connection catalog. After setup, discover their configured groups and actions with `search-action-groups` and `search-actions`.
 
 ## Use connected capabilities
 

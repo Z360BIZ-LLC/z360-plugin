@@ -19,7 +19,7 @@ Write one exact plain-language communication goal for the selected pipeline. Cov
 
 Use the published flow as the default source and explain meaningful draft differences without migrating draft-only behavior automatically. Translate node-level delays and follow-up settings into goal prose. Treat a pipeline-level schedule override as existing product configuration: do not copy node delays into its schedule object, and do not change schedule, channels, branding, intake, stages, sources, or other configuration as an implicit part of goal migration. Propose and confirm those changes separately only when the user asks for them.
 
-Read the Pipeline Management guidance for goal-writing conventions, supported action references, schema handling, confirmation, and rendering. Do not duplicate its general pipeline-authoring instructions here; this reference adds the legacy-flow interpretation and migration boundaries.
+Read the Pipeline Management guidance for goal-writing conventions, supported action references, schema handling, confirmation, and reporting. Do not duplicate its general pipeline-authoring instructions here; this reference adds the legacy-flow interpretation and migration boundaries.
 
 Show the exact proposed goal, the current goal reconciliation, the source-flow warnings, and a short example execution flow, such as:
 
@@ -49,8 +49,8 @@ Send only the supported nested change:
 
 Do not send flow, subflows, ai_flow, or draft_ai_flow. Preserve the current pipeline name, description, intake form, stages, sources, channels, branding, configuration, schedule, and outreach_enabled state by omitting them from the goal-only update. If the current schema does not expose communication.goal, stop and explain the schema migration gap instead of using a legacy route.
 
-## Verify, report, and render
+## Verify and report
 
 Inspect the returned inner action response after the write. Surface the returned ai_status and every warning, including warnings that do not prevent a write. If the response reports a failure or a warning that requires user action, report it and do not claim that migration is complete.
 
-Re-fetch the pipeline and verify that the approved goal persisted while the preserved configuration remains unchanged. Then call the existing render-ui tool for the pipeline card with the current pipeline ID and report the card and final status. A failed goal write leaves legacy data untouched; explain the next safe action and do not proceed as though the pipeline was migrated.
+Re-fetch the pipeline and verify that the approved goal persisted while the preserved configuration remains unchanged. Report the verified pipeline and final status. Share a navigation link only when returned by `get-navigable-routes`, using the current pipeline ID for any record placeholder. A failed goal write leaves legacy data untouched; explain the next safe action and do not proceed as though the pipeline was migrated.

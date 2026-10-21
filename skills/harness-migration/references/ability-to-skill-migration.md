@@ -43,7 +43,7 @@ Use the common playbook to understand the graph, then express its observable beh
 | CALL | The current outbound-call procedure and call brief, using customer-communication calling guidance. |
 | END / END_SCRIPT | Completion, stop, or human-handoff criteria. |
 | save_as | A semantic context reference, never a copied legacy variable name. |
-| follow_up_gap / max_followups | Explicit cadence prose or supported wakeup behavior. |
+| follow_up_gap / max_followups | Explicit cadence prose. |
 | requires_registration | An explicit prerequisite before the skill starts. |
 
 Preserve the ability's trigger, purpose, registration prerequisite, required questions, messages, branches, cadence, action outcomes, call behavior, and completion criteria. State what to do when a tool fails or a required answer is unavailable. If a node type, action intent, branch, subflow, or call behavior cannot be mapped safely, report the exact migration gap and do not write a broken skill or an unresolved placeholder.

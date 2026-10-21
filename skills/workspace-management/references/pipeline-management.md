@@ -5,7 +5,7 @@ description: Find, inspect, create, update, configure, or delete Z360 lead pipel
 
 # Pipeline management
 
-Read `../product-model/references/pipelines.md` for the pipeline definition. Use the authenticated Z360 action catalog for pipeline reads and writes, and the common `render-ui` tool for the Pipeline UI card.
+Read `../product-model/references/pipelines.md` for the pipeline definition. Use the authenticated Z360 action catalog for pipeline reads and writes. Share a Z360 navigation link only when returned by `get-navigable-routes`; use returned record IDs to fill placeholders.
 
 ## Choose the organization's mode
 
@@ -106,7 +106,7 @@ Use `search-actions` to resolve the search/get actions. Before executing the sea
 2. Collect the supported required fields. Use the resolved organization mode for the workflow and the fresh schema for supported fields. If the request includes a cadence and the schema accepts `goal`, conduct the goal-definition and review flow above. If it requests a cadence but the schema omits `goal`, explain that the AI flow must be completed in the Z360 Pipeline UI.
 3. Call `execute-action` with the exact create slug and supported arguments.
 4. Inspect and report the inner `ai_status` and `warnings`.
-5. After a successful create with a returned pipeline ID, call common `render-ui` with `component: pipeline` and `props: {pipeline_id: <returned id>}`. This renders the read-only **View Pipeline** card. Full editing belongs in the Z360 Pipeline UI.
+5. After a successful create with a returned pipeline ID, summarize the saved pipeline and share a verified navigation link when available. Full editing belongs in the Z360 Pipeline UI.
 
 ## Update a pipeline
 
@@ -117,8 +117,8 @@ Use `search-actions` to resolve the search/get actions. Before executing the sea
 3. Compare the request with the selected schema and current values. Never execute an empty update. If changing `goal` and the schema accepts it, conduct the goal-definition and review flow above. Show the user what lifecycle behavior and final status handling will change, and get confirmation.
 4. For a general pipeline update involving the goal or AI flow, apply the schema field check:
    - When `goal` is absent, for a mixed request containing supported changes plus an unsupported canvas or AI flow change, execute only the supported changes. Explain from the schema that the AI flow must be completed in the Z360 Pipeline UI even when `warnings` may be absent because unsupported fields were not sent. Surface the inner warning if one is returned.
-   - For an AI-only canvas request when `goal` is absent, do not call the update action. State clearly that nothing changed, explain that the AI flow must be completed in the Z360 Pipeline UI, and call common `render-ui` for the existing pipeline.
-5. After a successful update, inspect and report `ai_status` and `warnings`, then call common `render-ui` with `component: pipeline` and the pipeline ID so the read-only **View Pipeline** card is available. Full editing belongs in the Z360 Pipeline UI.
+   - For an AI-only canvas request when `goal` is absent, do not call the update action. State clearly that nothing changed, explain that the AI flow must be completed in the Z360 Pipeline UI, and share a verified navigation link to the existing pipeline when available.
+5. After a successful update, inspect and report `ai_status` and `warnings`, then summarize the saved pipeline and share a verified navigation link when available. Full editing belongs in the Z360 Pipeline UI.
 
 ## Delete a pipeline
 

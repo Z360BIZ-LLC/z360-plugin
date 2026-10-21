@@ -9,25 +9,12 @@ Read `../product-model/SKILL.md` before interpreting email accounts or collectio
 
 Use the email account flow for inbox, sending, receiving, conversations, shared mailboxes, and email collections. Use the app integration flow when the user asks for tools, triggers, automations, or Expert actions. Ask one concise choice only when the surrounding context does not establish either goal.
 
-Use the live tool schemas and `list-ui-components` output as the authority for supported UI.
+Use the live tool schemas as the authority for supported actions.
 
 ## Connect Gmail or Outlook
 
 1. Call `z360-read-search-email-accounts` and record the active accounts for the selected provider. If the user wants another account, continue with a new connection.
-2. Use provider `id: "gmail"` or `id: "outlook"`. Let the OAuth account picker collect the email address; open the connection card without requesting the address in chat.
-3. If the account belongs in a collection, resolve its numeric collection ID with the existing email-collection tools. Use `collection_id: 0` when no collection is needed.
-4. Call common `render-ui`:
-
-```json
-{
-  "component": "mail_connector",
-  "props": {
-    "id": "gmail",
-    "collection_id": 0
-  }
-}
-```
-
-For Outlook, set `id` to `"outlook"`. These provider IDs are distinct from app integration IDs; do not substitute IDs from `search-integrations`.
-
-The card opens the existing OAuth flow and preserves the current Ask Z thread. Tell the user to complete authorization. When the user finishes or asks to continue, call `z360-read-search-email-accounts` again and verify that the intended provider account is active. Treat the connection as complete only after that read succeeds. If a collection is rejected, resolve an accessible collection again.
+2. Direct the user to Settings → Emails in Z360 to connect Gmail or Outlook. Use `get-navigable-routes` for a verified link when available; never invent a URL.
+3. If the account belongs in a collection, help the user identify the intended collection through the existing email-collection tools and select it in Z360.
+4. Ask the user to complete authorization in Z360. Do not request passwords or OAuth codes in chat.
+5. When the user finishes or asks to continue, call `z360-read-search-email-accounts` again and verify that the intended provider account is active. Treat the connection as complete only after verification.

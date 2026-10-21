@@ -54,4 +54,4 @@ When an Inbox conversation is bound to an active lead pipeline, read `../custome
 
 ## Outbound calling
 
-When the user's request or an active communication goal requires a real outbound call, read `../customer-communication/references/outbound-calling.md` before acting. Follow its workflow for resolving phone numbers, writing the call goal, placing the call, scheduling a wakeup, and checking the outcome. Do not treat a call as complete until the action result and any required follow-up checks confirm its state.
+When the user's request or an active communication goal requires a real outbound call, read `../customer-communication/references/outbound-calling.md` before acting. Follow its workflow for resolving phone numbers, writing the call goal, placing the call, and checking the outcome when the user returns. Do not treat a call as complete until the action result and any required follow-up checks confirm its state.

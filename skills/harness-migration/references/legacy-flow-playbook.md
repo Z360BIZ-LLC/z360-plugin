@@ -22,7 +22,7 @@ The published `flow` or latest published pipeline flow is the runtime source of 
 | `END` / `END_SCRIPT` | A terminal completion, stop, handoff, or other explicit end condition. |
 | `CONTINUE` / `RETURN` | Control transfer that continues, returns from, or exits a nested procedure. Preserve the resulting control behavior in prose. |
 
-Edges and branch metadata are part of the behavior, not incidental graph layout. A node's `save_as` names context for later nodes; translate it into a semantic fact or answer reference and never copy a legacy variable name as if it were a new platform contract. `follow_up_gap` and `max_followups` describe cadence and retry limits; express them as explicit prose or use supported wakeup behavior. Preserve registration requirements as prerequisites.
+Edges and branch metadata are part of the behavior, not incidental graph layout. A node's `save_as` names context for later nodes; translate it into a semantic fact or answer reference and never copy a legacy variable name as if it were a new platform contract. `follow_up_gap` and `max_followups` describe cadence and retry limits; express them as explicit prose. Preserve registration requirements as prerequisites.
 
 ## Legacy actions and the current catalog
 
