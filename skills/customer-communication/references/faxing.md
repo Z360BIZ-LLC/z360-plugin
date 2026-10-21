@@ -9,7 +9,7 @@ Fax delivery uses Z360 conversation actions. The agent passes the Ask Z attachme
 
 ## Prepare the send
 
-- Require one uploaded PDF attachment no larger than 50 MB. Use its Ask Z `virtual_path`, such as `/attachments/referral.pdf`, as `attachment_path`. If no eligible PDF is attached, ask the user to attach one.
+- Require a PDF no larger than 50 MB that Z360 can access in the relevant authenticated context. A Claude or ChatGPT upload is not an Ask Z attachment. Discover whether the current catalog provides a supported upload or attachment lookup, inspect its schema, and use only a Z360 path returned and verified by that operation. Never construct `/attachments/` paths from host filenames or pass local host paths to Z360. If no supported transfer and verification are available, stop before sending and ask the user to upload and send the PDF through Z360. A user-supplied path alone does not prove that this connection can access it.
 - Resolve the recipient as a full international fax number. Do not guess a missing or ambiguous number.
 - Use `search-fax-numbers` to find an active sender available to the current user. Match an explicit number or alias; when several plausible senders remain, ask the user which one to use.
 - Discover each action in the authenticated Z360 action group and read its current schema before execution. Use returned IDs and exact argument names.

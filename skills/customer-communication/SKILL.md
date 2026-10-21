@@ -5,6 +5,8 @@ description: Handle customer communication workflows in Z360, including customer
 
 # Customer communication
 
+This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
+
 Read the `product-model` skill before using this skill. It explains Z360's records, relationships, channels, and terminology, so you can interpret contact context and choose the right action. Then use the authenticated Z360 action catalog and read the matching reference before acting.
 
 ## Use the Z360 action group
@@ -31,11 +33,11 @@ Before sending the first message, read `../workspace-management/references/conta
 
 ## Answer business questions from the knowledge base
 
-When the contact asks about the business, such as contact details, services, hours, or policies, call `search_knowledge_base` and answer from its result. Search before telling the contact something is unavailable, even when an earlier call summary or ticket says it was.
+When the contact asks about the business, such as contact details, services, hours, or policies, discover the knowledge-base search/list and document-read actions in the Z360 catalog, inspect their schemas, and read the relevant documents before answering. Do not assume item search is semantic full-text retrieval; use only the capabilities and content actually returned. Search before telling the contact something is unavailable, even when an earlier call summary or ticket says it was.
 
 ## Match the contact's channel
 
-Determine the contact channel before composing an outbound message. The `get-conversation` action returns `conversation.type`. These rules apply only to the message body sent to the contact. The user's `commentary` and `final` channels remain back-channel communication.
+Determine the contact channel before composing an outbound message. The `get-conversation` action returns `conversation.type`. These rules apply only to the message body sent to the contact. Replies in the Claude or ChatGPT conversation are for the user, not messages to the external contact.
 
 - `phone` is SMS. Write one or two sentences under about 320 characters. Use plain conversational text with no greeting line, sign-off block, headings, or bullets. Name the business only in the first message. Include a link only when the contact cannot act without it. Use at most one emoji, and only when the business voice invites it. Call records may appear in this conversation, but a reply is still SMS.
 - `live_chat` is a typed conversation. Write one to three short sentences. Do not use a salutation or sign-off. Ask one question at a time.

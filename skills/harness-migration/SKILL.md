@@ -5,6 +5,8 @@ description: Use only when the user explicitly asks to start or perform a Harnes
 
 # Harness migration
 
+This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
+
 Use this skill only when the user explicitly asks to start or perform a Harness migration. Do not invoke it merely because the user mentions Harness, an ability, a skill, a pipeline, agent configuration, or a migration-related concept. If the request is not explicitly about migrating the organization's legacy Harness, leave this skill unused.
 
 ## Purpose and context
@@ -26,6 +28,8 @@ Before reading legacy data, verify that the organization is on the customer-faci
 Read product-model and workspace-management before beginning. Explain the migration plan and checkpoints before starting a phase. Let the user choose the phases and their order: they may migrate context first, start with skills, migrate pipelines only, or stop after any approved phase. The default order is agent context, abilities, then pipelines, but the user's explicit choice controls the session.
 
 ## Migration phases and checkpoints
+
+Check remote read/write availability separately for each phase. Organization memory and skill paths belong to Z360, not the host filesystem. If those catalog operations are unavailable, return a draft for application in Ask Z and report the phase as pending. Do not execute host filesystem writes or advance past a checkpoint that requires a verified remote save. Pipeline updates may proceed independently when their catalog actions and user approval are available.
 
 1. **Agent context:** Read the current organization memory and use get-legacy-agent-context to read the existing business details and availability. Propose a concrete patch under stable memory sections, obtain approval, write it with the cataloged filesystem tool, and read it back. Availability is recorded as context; agent_schedule remains the application's scheduling source of truth.
 

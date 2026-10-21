@@ -1,11 +1,13 @@
 # Phase 1: agent context migration
 
+The organization memory path identifies Z360 storage, not a file on the Claude or ChatGPT host. Before reading or saving it, discover catalog actions that explicitly support organization memory and inspect their schemas and scope. Use those actions only; do not use host filesystem or personal-memory tools. If remote read/write access is unavailable, collect or summarize confirmed context in this conversation and provide a proposed addition for the user to apply in Ask Z. Do not treat inaccessible memory as empty, claim it was saved, or mark a task requiring persistence complete. Return a verified Z360 navigation link when available.
+
 Migrate business context into the organization memory file, not into agent configuration. The application remains the source of truth for scheduling; the memory copy gives the new Harness useful business context.
 
 ## Read current state
 
 1. Read ../../product-model/SKILL.md and ../../workspace-management/SKILL.md before interpreting Z360 records or using cataloged filesystem tools.
-2. Read /memories/org/AGENTS.md. If it is missing, treat the current memory as empty; otherwise preserve all unrelated sections and wording.
+2. Read organization memory through a supported Z360 catalog action. Only an explicit not-found result establishes missing memory. If access is unavailable, prepare an addition from verified legacy facts for handoff; do not propose replacing unknown existing content.
 3. Resolve the current Z360 action group and call get-action-schema for z360-read-get-legacy-agent-context immediately before execution, then execute it once. It returns `business_details` and `availability` and accepts no input.
 4. If the action is not in the current catalog, stop and report the migration gap.
 
@@ -48,9 +50,8 @@ Show the exact proposed memory patch, explain which existing sections are preser
 
 ## Write and verify
 
-After approval, reread /memories/org/AGENTS.md once more. Rebase the patch on that latest content so a concurrent edit cannot erase newer memory.
+Proceed only when the catalog provides scoped organization-memory read and write operations. Otherwise return the approved draft for application in Ask Z, report that migration remains pending, and stop this phase. After approval, reread the remote organization memory once more. Rebase the patch on that latest content so a concurrent edit cannot erase newer memory.
 
-- If the file does not exist, use write_file for /memories/org/AGENTS.md.
-- If it exists, use edit_file and replace only the stable Business information and Availability sections. Do not append duplicate sections.
+Use the discovered remote write operation and its exact schema. If memory exists, preserve all unrelated content and replace only the approved sections. Never use a host file write as a substitute.
 
 Read the file back after the write. Verify that the approved non-empty facts and availability are present, unrelated memory remains, excluded fields are absent, and agent_schedule was not changed. If read-back differs, report the mismatch instead of claiming completion.

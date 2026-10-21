@@ -5,6 +5,8 @@ description: Manage a Z360 organization's workspace, records, configuration, nav
 
 # Workspace Management
 
+This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
+
 Read the `product-model` skill before interpreting Z360 records, relationships, or terminology. It explains how an organization, users, contacts, conversations, leads, tickets, notes, reminders, pipelines, and action groups fit together. Then use the Z360 action catalog and read the matching reference before acting.
 
 ## Organization and workspace context

@@ -16,6 +16,6 @@ Outbound text belongs in an existing email, phone, or live-chat conversation, an
 
 A conversation is the right home for an interaction that belongs to an existing customer thread. Tickets, inquiries, notes, and reminders can be attached to that thread as composition messages. A new thread represents a genuinely separate exchange, not merely a new record about an existing exchange.
 
-Internal employee commentary and final responses are application-level response channels, not Z360 customer communication channels. Customer-facing messages, internal notes, and AI activity should remain distinct in the timeline.
+Replies in the Claude or ChatGPT conversation address the internal user; they are not Z360 customer messages. Customer-facing messages, internal notes, and AI activity should remain distinct in the timeline.
 
 Related contrasts: [contacts vs conversations](../contrasts/contacts-vs-conversations.md) and [conversations vs messages](../contrasts/conversations-vs-messages.md).

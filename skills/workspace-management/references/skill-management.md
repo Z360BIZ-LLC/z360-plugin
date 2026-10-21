@@ -5,6 +5,8 @@ description: Create, inspect, update, organize, and delete reusable Z360 skills 
 
 # Skill management
 
+The paths and `tools`, `do`, and `goto` formats below describe skills stored and executed inside Z360, not host plugin files or executable Claude/ChatGPT syntax. First discover whether the Z360 catalog exposes scoped skill listing, reading, and writing. Use only those remote actions and their returned schemas. If required operations are unavailable, provide the proposed skill text and ownership as a draft for application in Ask Z or the Z360 Skills UI. Do not read or write host `/skills/` paths, infer that remote files are absent, or claim the draft is installed. Pause any migration phase that requires a verified write; other independently supported work may continue.
+
 Read `../../product-model/contrasts/skills-vs-automations.md` when deciding whether the request needs a reusable skill or a scheduled or event-driven automation, and read `../../product-model/references/experts.md` when the request may need a distinct Expert profile. This reference covers authoring and managing skills through Ask Z and the Skills UI; it does not redefine the product model.
 
 Create a skill for work that will recur and keep a one-off request in the current conversation. The root assistant authors skills through Ask Z, and the Skills UI catalogs and previews them after they are written. A skill can be organization-owned, user-owned, or owned by one Expert; expert-owned skills are explained in `expert-management.md` and must remain under that Expert's scope rather than being saved as an organization or user skill.
@@ -51,7 +53,7 @@ The authenticated action catalog is available to the root assistant. For each ca
 3. Record the exact `group_id` and `action_slug` returned by the catalog.
 4. Use only fields in the returned schema; never invent names, ids, or enum values.
 
-Built-in coded tools such as `search_knowledge_base` are recorded with `kind: internal` and do not need catalog ids. Include `get-conversation-id` only when an action schema requires a model-supplied `conversation_id`; call it once before the first action that needs that value. Keep action-group access and connection-specific details accurate for the scope in which the skill will run.
+Declare only actions verified in the current catalog. Do not invent internal tool declarations or assume that an Ask Z built-in is available through this plugin. For a conversation-scoped action, resolve the intended Z360 conversation through catalog search/read operations. Use `get-conversation-id` only in a Z360 runtime where an actual current-conversation context is established; a Claude or ChatGPT chat ID is not a Z360 conversation ID. Keep action-group access and connection-specific details accurate for the scope in which the skill will run.
 
 ## Write one entry point
 
@@ -65,8 +67,6 @@ tools:
   - name: <catalog action name>
     group_id: <real group id>
     action_slug: <real action slug>
-  - name: search_knowledge_base
-    kind: internal
 ---
 ```
 
@@ -76,10 +76,7 @@ For a conversation-scoped action, use this shape:
 
 ````
 ## Get the conversation id
-Call `get-conversation-id` once and use its result in the next action.
-
-```do get-conversation-id
-```
+Resolve the intended Z360 conversation through the catalog and verify its ID before the next action.
 
 ```do create-note
 conversation_id: the id returned above
@@ -106,7 +103,7 @@ Gate `when` only on values the procedure reliably produces by that point. A cond
 
 ## Save and verify
 
-Write to `/skills/org/<skill-name>/SKILL.md`, `/skills/user/<skill-name>/SKILL.md`, or `/skills/experts/<expert-runtime-id>/<skill-name>/SKILL.md` with the cataloged filesystem tools. Read the file back after writing and verify:
+Only if the required remote operations are available, write to `/skills/org/<skill-name>/SKILL.md`, `/skills/user/<skill-name>/SKILL.md`, or `/skills/experts/<expert-runtime-id>/<skill-name>/SKILL.md` with the cataloged filesystem tools. Read the file back after writing and verify:
 
 1. The path and frontmatter match the confirmed scope, owner, and name. For an expert skill, confirm that the segment after `/skills/experts/` is exactly the selected Expert's `runtime_id` as returned by `search-experts` or `get-expert`, and not its numeric `id`.
 2. Every catalog action has real `group_id` and `action_slug` values.

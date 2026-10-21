@@ -19,13 +19,19 @@ Connect your AI app to [Z360](https://z360.biz) and work with your organization'
 
 To disconnect, open Z360 → Settings → MCP Connections and revoke the connection.
 
+## Host compatibility
+
+The same skills support Claude and ChatGPT through the authenticated Z360 action catalog. Available operations depend on the connection and permissions. Local host files, uploaded attachments, and host memory are not automatically accessible in Z360.
+
+Organization-memory changes, saved Z360 skills, fax attachments, and logo uploads require appropriate remote operations. When those operations are unavailable, the plugin prepares a draft or guides the user to complete the step in Z360; it does not claim the change was saved. Website imports use the host's available browsing tools or source text supplied by the user. Follow-ups require the user to return to the conversation.
+
 ## Data and privacy
 
 The plugin sends your requests and the tool results only between your AI app and Z360 (`beta.z360.biz`). It runs no local code and sends data nowhere else. If your organization has connected integrations in Z360 (for example email or messaging apps), actions you run through them send data from Z360 to those services, as they do in the Z360 app. See the [Z360 privacy policy](https://z360.biz/privacy-policy) and [terms](https://z360.biz/terms).
 
 ## Maintenance
 
-The skills come from the Z360 text agent. To update them, run `scripts/sync-skills.sh` with the path to the agent-layer repository. The script is for maintainers only; the plugin never runs it.
+The skills are adapted from the Z360 text agent for Claude and ChatGPT. Run `scripts/sync-skills.sh` with the path to the agent-layer repository to export upstream candidates into a separate temporary directory. Review the diff and port selected changes manually, preserving host compatibility and verified references. The script never replaces this repository's skills and is for maintainers only; the plugin never runs it.
 
 ## Support
 

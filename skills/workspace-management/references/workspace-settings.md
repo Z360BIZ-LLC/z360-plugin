@@ -247,6 +247,8 @@ Read `a2p-10dlc.md` for the dedicated compliance workflow. `get-a2p-registration
 
 ### Live chat widget
 
+For logo uploads, a file attached in Claude or ChatGPT is not an Ask Z attachment. Use an upload path only when a cataloged Z360 operation returns it and confirms access in the current context. If no such operation is available, direct the user to upload the logo on the Z360 Live Chat settings page; do not fabricate an attachment path. Other supported setting changes can proceed independently.
+
 `get-live-chat-settings` takes no arguments and returns every field the update accepts, plus `organization_name` and the resolved `default_assignees`.
 
 `update-live-chat-settings` covers every field on the Live Chat settings page. Send only the fields to change; omitted fields keep their current values. The fields are:

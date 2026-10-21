@@ -5,7 +5,7 @@ description: Use when a customer starts, resumes, or reviews Z360 onboarding, in
 
 # Z360 onboarding
 
-Use the Z360 action catalog. Onboarding may continue across threads, so use persisted task status and `/memories/org/AGENTS.md` as the source of truth.
+Use the Z360 action catalog. Onboarding may continue across threads, so use task status returned by Z360 and organization context accessible through cataloged Z360 operations as the source of truth.
 
 ## Task lifecycle
 
@@ -25,7 +25,9 @@ Use only `todo`, `in_progress`, and `done`. Work only with tasks returned by `li
 
 ## Shared organization context
 
-Read existing `/memories/org/AGENTS.md` before asking for business information. Store confirmed reusable facts there without duplicating uncertain or temporary details.
+The organization memory path identifies Z360 storage, not a file on the Claude or ChatGPT host. Before reading or saving it, discover catalog actions that explicitly support organization memory and inspect their schemas and scope. Use those actions only; do not use host filesystem or personal-memory tools. If remote read/write access is unavailable, collect or summarize confirmed context in this conversation and provide a proposed addition for the user to apply in Ask Z. Do not treat inaccessible memory as empty, claim it was saved, or mark a task requiring persistence complete. Return a verified Z360 navigation link when available.
+
+When cataloged organization-memory access is available, read existing context before asking for business information and save only confirmed reusable facts through the supported operation. Otherwise follow the handoff above and leave persistence-dependent tasks incomplete.
 
 After `business_profile_ai_basics` and `knowledge_base` are `done`, and before starting `skills`, read [Onboarding presets](onboarding/presets.md) and run its selection workflow. A preset seeds the complete organization starting configuration once; the later Skills, Pipelines, Automations, and Ticket Configuration tasks customize and verify the relevant seeded resources. Seeding alone does not complete those tasks.
 
