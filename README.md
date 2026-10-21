@@ -35,4 +35,4 @@ The skills are adapted from the Z360 text agent for Claude and ChatGPT. Run `scr
 
 ## Support
 
-Contact Z360 support through [z360.biz](https://z360.biz).
+Read the [Z360 documentation](https://docs.z360.biz) or [contact Z360 support](https://z360.biz/contact).

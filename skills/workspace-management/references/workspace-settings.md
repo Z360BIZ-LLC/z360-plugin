@@ -253,7 +253,7 @@ For logo uploads, a file attached in Claude or ChatGPT is not an Ask Z attachmen
 
 `update-live-chat-settings` covers every field on the Live Chat settings page. Send only the fields to change; omitted fields keep their current values. The fields are:
 
-- Content: nullable `livechat_name` up to 100 characters (`null` resets to the organization name), nullable `livechat_logo_path` (an Ask Z attachment path such as `/attachments/logo.png` for a JPEG, PNG, GIF, or WebP image of at most 5 MB uploads a new logo; `null` removes it and falls back to the organization logo), `livechat_main_page_greeting` up to 100 characters, and `livechat_welcome_message` up to 100 characters.
+- Content: nullable `livechat_name` up to 100 characters (`null` resets to the organization name), nullable `livechat_logo_path` (a user-uploaded image attachment path returned by a cataloged Z360 operation for a JPEG, PNG, GIF, or WebP image of at most 5 MB uploads a new logo; `null` removes it and falls back to the organization logo), `livechat_main_page_greeting` up to 100 characters, and `livechat_welcome_message` up to 100 characters.
 - Appearance: `livechat_theme` with `light` or `dark`, `livechat_brand_color` as `#RRGGBB`, and nullable `livechat_brand_foreground_color` using the current `Color::DARK` or `Color::LIGHT` values, currently `#111316` or `#F7F8FA` (`null` restores automatic contrast).
 - Conversation: `livechat_notice_type` with `simple` or `alert`, `livechat_notice_message` up to 160 characters, and `livechat_default_assignees`, which replaces the whole assignee list (IDs from the current organization; `0` is the AI agent).
 
