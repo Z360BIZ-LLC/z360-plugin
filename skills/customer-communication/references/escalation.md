@@ -16,7 +16,7 @@ Use the authenticated Z360 action catalog for every operation. Reuse the current
 
 Perform the internal workflow in this order:
 
-1. Read `../customer-communication/references/dnd-and-blocking.md` to understand DND and blocking, then use `z360-write-update-identifier-communication-status` to enable DND for the current recipient identifier. Do not substitute blocking unless a separate policy or explicit instruction requires it.
+1. Read `dnd-and-blocking.md` to understand DND and blocking, then use `z360-write-update-identifier-communication-status` to enable DND for the current recipient identifier. Do not substitute blocking unless a separate policy or explicit instruction requires it.
 2. Use `search-team-members` to find the best internal owner. Prefer one accountable member whose role covers support, customer success, operations, compliance, or management. If the organization has a clearly appropriate escalation group, select the smallest suitable set. Never select the contact, the AI agent, or an invented ID. If role information is ambiguous, prefer an organization owner or administrator returned by the search.
 3. Create one internal ticket attached to the current conversation, and assign it to the selected owner or owners. Include the contact ID when one exists, the identifier and conversation context, channel, incident time, concise reason for escalation, necessary exact wording, DND result, and AI-unassignment status. Preserve only the incident detail needed for internal review.
 4. Remove the AI assignment from the current conversation with the catalog's current unassignment action. This is an internal unassignment. It must not send a customer-facing leave or closing message.

@@ -2,7 +2,7 @@
 
 Task ID: `skills`
 
-Read `../workspace-management/references/skill-management.md` and follow its workflow.
+Read `../skill-management.md` and follow its workflow.
 
 1. Review existing skills and confirmed organization context.
 2. Identify the repeatable business procedures the agent should follow.

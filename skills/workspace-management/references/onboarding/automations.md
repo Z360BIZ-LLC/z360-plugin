@@ -2,7 +2,7 @@
 
 Task ID: `automations`
 
-Read `../workspace-management/references/automation-management.md` and follow its lifecycle, trigger, ownership, approval, and verification rules.
+Read `../automation-management.md` and follow its lifecycle, trigger, ownership, approval, and verification rules.
 
 Review existing automations before proposing changes. Configure only approved automations. Verify the trigger, actions, ownership, and active state before marking the task done.
 

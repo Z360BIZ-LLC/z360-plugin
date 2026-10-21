@@ -7,7 +7,7 @@ description: Execute the outbound cadence of a lead pipeline whenever a lead is 
 
 Use this reference whenever the current conversation is attached to a lead that is being executed or is about to begin execution. It explains how to continue a pipeline from current evidence without restarting, skipping, or inventing steps.
 
-Read `../product-model/references/inquiries.md` for the inquiry or lead record and `../product-model/references/pipelines.md` for stage and status meanings. This reference adds execution rules; it does not redefine those objects.
+Read `../../product-model/references/inquiries.md` for the inquiry or lead record and `../../product-model/references/pipelines.md` for stage and status meanings. This reference adds execution rules; it does not redefine those objects.
 
 The pipeline `goal` is the playbook for that cadence, including its objective, messages or business actions, stage movement, follow-up timing, stop conditions, and success criteria. This skill explains how to determine where execution currently stands and continue the goal without restarting, skipping, or inventing steps.
 
@@ -57,7 +57,7 @@ When the user returns, inspect new conversation activity and the lead's current 
 
 ## Outbound calls
 
-When the goal reaches a step that phones the lead, read `../customer-communication/references/outbound-calling.md` first and follow it—it covers placing the call, waiting for it to finish, and reading the outcome. Use the call brief the pipeline goal already carries as that call's goal; do not invent one, and do not ask the user for details the goal should have supplied. Never place a call the goal did not ask for, and never on an email pipeline.
+When the goal reaches a step that phones the lead, read `outbound-calling.md` first and follow it—it covers placing the call, waiting for it to finish, and reading the outcome. Use the call brief the pipeline goal already carries as that call's goal; do not invent one, and do not ask the user for details the goal should have supplied. Never place a call the goal did not ask for, and never on an email pipeline.
 
 ## Escalating to a human
 

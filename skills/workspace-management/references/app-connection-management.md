@@ -5,13 +5,13 @@ description: Use when the user wants to discover app integrations and their acti
 
 # App integration management
 
-Read `../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Use the authenticated Z360 action catalog for discovery and removal, and guide the user to Z360 for setup. The live tool schemas are authoritative.
+Read `../../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Use the authenticated Z360 action catalog for discovery and removal, and guide the user to Z360 for setup. The live tool schemas are authoritative.
 
 ## Choose app integration or email account
 
 Use app integrations when Ask Z or AI Studio needs an app's tools, triggers, automations, or Expert actions. This includes Composio apps and custom API/MCP builders.
 
-For Gmail or Outlook inbox, sending, receiving, conversations, shared mailboxes, or email collections, read `../workspace-management/references/email-account-management.md`.
+For Gmail or Outlook inbox, sending, receiving, conversations, shared mailboxes, or email collections, read `email-account-management.md`.
 
 ## Discover before connection
 
@@ -47,7 +47,7 @@ These are field names, not an input schema with required flags or allowed values
 
 For execution, resolve the visible configured `group_id` with `search-action-groups`, then call `search-actions` within that group. Use its returned `action_slug` and `group_id` with `get-action-schema` before constructing `execute-action` arguments. Integration IDs identify catalog apps; group IDs identify configured connections and must not be substituted for each other.
 
-For an automation, follow `../workspace-management/references/automation-management.md`. Use `get-automation-options` to resolve usable trigger and action-group identifiers after connection, then `get-automation-trigger-config` for required trigger fields. A catalog trigger name is not a configured automation trigger identifier.
+For an automation, follow `automation-management.md`. Use `get-automation-options` to resolve usable trigger and action-group identifiers after connection, then `get-automation-trigger-config` for required trigger fields. A catalog trigger name is not a configured automation trigger identifier.
 
 ## Remove configured apps
 

@@ -2,7 +2,7 @@
 
 Task ID: `business_profile_ai_basics`
 
-Read `../workspace-management/references/workspace-settings.md`, then review `/memories/org/AGENTS.md`. Use the Z360 action group and fetch a fresh schema before every action.
+Read `../workspace-settings.md`, then review `/memories/org/AGENTS.md`. Use the Z360 action group and fetch a fresh schema before every action.
 
 1. Use `z360-read-get-organization-details` and `z360-read-get-agent-config` to read the supported application settings. Ask only for missing or uncertain information.
 2. Confirm the organization name, industry, website, phone, email, what the business does, its main customers, and the outcomes expected from Z360. Use `z360-write-update-organization-details` only when the confirmed organization name must change; keep the remaining concise business facts in `/memories/org/AGENTS.md`.

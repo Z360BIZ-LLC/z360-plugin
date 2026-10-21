@@ -4,7 +4,7 @@ Migrate business context into the organization memory file, not into agent confi
 
 ## Read current state
 
-1. Read ../product-model/SKILL.md and ../workspace-management/SKILL.md before interpreting Z360 records or using cataloged filesystem tools.
+1. Read ../../product-model/SKILL.md and ../../workspace-management/SKILL.md before interpreting Z360 records or using cataloged filesystem tools.
 2. Read /memories/org/AGENTS.md. If it is missing, treat the current memory as empty; otherwise preserve all unrelated sections and wording.
 3. Resolve the current Z360 action group and call get-action-schema for z360-read-get-legacy-agent-context immediately before execution, then execute it once. It returns `business_details` and `availability` and accepts no input.
 4. If the action is not in the current catalog, stop and report the migration gap.

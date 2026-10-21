@@ -5,7 +5,7 @@ description: Manage Z360 leads through the action catalog. Read this reference w
 
 # Z360 Lead Management
 
-For an existing inquiry, read `../product-model/references/inquiries.md` for its model. If the request could refer to either an inquiry or a Work Item, read `../product-model/contrasts/work-items-vs-inquiries.md` and resolve the organization's mode before choosing a workflow. Read `../product-model/references/inbox.md` or `../product-model/references/contacts.md` when the request is conversation- or identity-scoped. If identity matching is ambiguous, open [contacts vs identifiers](../../product-model/contrasts/contacts-vs-identifiers.md). Use this reference with the authenticated Z360 action catalog. Some action slugs still use the term `inquiry`; use the exact slug returned by the catalog.
+For an existing inquiry, read `../../product-model/references/inquiries.md` for its model. If the request could refer to either an inquiry or a Work Item, read `../../product-model/contrasts/work-items-vs-inquiries.md` and resolve the organization's mode before choosing a workflow. Read `../../product-model/references/inbox.md` or `../../product-model/references/contacts.md` when the request is conversation- or identity-scoped. If identity matching is ambiguous, open [contacts vs identifiers](../../product-model/contrasts/contacts-vs-identifiers.md). Use this reference with the authenticated Z360 action catalog. Some action slugs still use the term `inquiry`; use the exact slug returned by the catalog.
 
 ## Tools
 

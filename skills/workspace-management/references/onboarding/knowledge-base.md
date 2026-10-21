@@ -2,7 +2,7 @@
 
 Task ID: `knowledge_base`
 
-Read `../workspace-management/references/knowledgebase-management.md`
+Read `../knowledgebase-management.md`
 and follow its complete source intake, user review, writing, and sync workflow.
 
 During onboarding, reuse the confirmed organization website and ask which

@@ -2,7 +2,7 @@
 
 Task ID: `agent_setup`
 
-Read `../workspace-management/references/workspace-settings.md`. Use the Z360 action group and fetch a fresh schema before every action.
+Read `../workspace-settings.md`. Use the Z360 action group and fetch a fresh schema before every action.
 
 ## Agent settings
 

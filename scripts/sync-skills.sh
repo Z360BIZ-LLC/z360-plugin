@@ -20,7 +20,10 @@ for skill in "${SKILLS[@]}"; do
   cp -R "$TMP/$SRC/$skill" "$ROOT/skills/$skill"
 done
 
-# Agent paths (/skills/system/<skill>/...) become paths relative to the skill folder.
-grep -rl '/skills/system/' "$ROOT/skills" | xargs sed -i 's|/skills/system/|../|g'
+# Agent paths become relative to the document containing each reference.
+while IFS= read -r -d '' file; do
+  relative_root="$(realpath --relative-to="$(dirname "$file")" "$ROOT/skills")"
+  sed -i "s|/skills/system/|$relative_root/|g" "$file"
+done < <(find "$ROOT/skills" -type f -name '*.md' -print0)
 
 echo "Synced ${SKILLS[*]} from $AGENT_LAYER@$(git -C "$AGENT_LAYER" rev-parse --short "$REF")"

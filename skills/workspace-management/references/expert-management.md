@@ -5,7 +5,7 @@ description: Create, inspect, update, and organize Z360 Experts—the focused su
 
 # Expert management
 
-Read `../product-model/references/experts.md` for the product definition of an Expert and `../product-model/contrasts/skills-vs-automations.md` when the requested behavior might be a skill or automation instead. Use the authenticated Z360 action catalog as the source of truth for Expert records, selectable options, action groups, and schemas. This reference covers the management workflow and tool-specific details; it does not redefine the product model.
+Read `../../product-model/references/experts.md` for the product definition of an Expert and `../../product-model/contrasts/skills-vs-automations.md` when the requested behavior might be a skill or automation instead. Use the authenticated Z360 action catalog as the source of truth for Expert records, selectable options, action groups, and schemas. This reference covers the management workflow and tool-specific details; it does not redefine the product model.
 
 ## Interview before creating an Expert
 

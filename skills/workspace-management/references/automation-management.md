@@ -5,7 +5,7 @@ description: "Create, inspect, run, update, pause, and delete Z360 AI Studio aut
 
 # Automation management
 
-Read `../product-model/references/automations.md` for the product definition and `../product-model/contrasts/skills-vs-automations.md` or `../product-model/contrasts/automations-vs-reminders.md` when the requested behavior could be a different object. Use the Z360 action catalog for current action groups, automation records, trigger options, schemas, permissions, and connected accounts. The catalog is the source of truth when its current response differs from this reference.
+Read `../../product-model/references/automations.md` for the product definition and `../../product-model/contrasts/skills-vs-automations.md` or `../../product-model/contrasts/automations-vs-reminders.md` when the requested behavior could be a different object. Use the Z360 action catalog for current action groups, automation records, trigger options, schemas, permissions, and connected accounts. The catalog is the source of truth when its current response differs from this reference.
 
 This reference covers automation management, lifecycle decisions, current trigger and schedule constraints, and tool-specific execution. The product-model reference covers what an automation means; keep that conceptual definition separate from this operational workflow.
 

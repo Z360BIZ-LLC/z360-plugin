@@ -5,7 +5,7 @@ description: "Inspect and change Z360 organization, account, team, channel, prod
 
 # Workspace settings
 
-Read `../product-model/SKILL.md` before interpreting Z360 terminology, then open only the direct product-model reference needed for the setting: [team members](../../product-model/references/team-members.md), [inbox](../../product-model/references/inbox.md), [inquiries](../../product-model/references/inquiries.md), [pipelines](../../product-model/references/pipelines.md), or [integrations](../../product-model/references/integrations.md). Read this reference when the request concerns configuration that changes how the organization, its users, channels, products, or AI Studio agent behave. The authenticated Z360 action catalog and the fresh action schemas remain authoritative when the live application differs from this reference.
+Read `../../product-model/SKILL.md` before interpreting Z360 terminology, then open only the direct product-model reference needed for the setting: [team members](../../product-model/references/team-members.md), [inbox](../../product-model/references/inbox.md), [inquiries](../../product-model/references/inquiries.md), [pipelines](../../product-model/references/pipelines.md), or [integrations](../../product-model/references/integrations.md). Read this reference when the request concerns configuration that changes how the organization, its users, channels, products, or AI Studio agent behave. The authenticated Z360 action catalog and the fresh action schemas remain authoritative when the live application differs from this reference.
 
 ## Contents
 
@@ -235,7 +235,7 @@ The unavailability override for direct users can be `agent`, `voicemail`, or `fo
 
 ## A2P 10DLC settings
 
-Read `../workspace-management/references/a2p-10dlc.md` for the dedicated compliance workflow. `get-a2p-registration-details` takes no arguments and returns current registration state, SMS availability, temporary messaging status and expiry, limits, errors, campaign prefills, and current options for form statuses, brand statuses, entity types, verticals, and stock exchanges. Call it first and use its values to resume the correct registration stage.
+Read `a2p-10dlc.md` for the dedicated compliance workflow. `get-a2p-registration-details` takes no arguments and returns current registration state, SMS availability, temporary messaging status and expiry, limits, errors, campaign prefills, and current options for form statuses, brand statuses, entity types, verticals, and stock exchanges. Call it first and use its values to resume the correct registration stage.
 
 `submit-a2p-brand` requires `displayName`, `entityType`, `vertical`, `ein`, `street`, `city`, `postalCode`, `state`, `country`, `firstName`, `lastName`, `email`, and `phone`. `country` is currently `US`; `entityType` values are `PRIVATE_PROFIT`, `PUBLIC_PROFIT`, `NON_PROFIT`, and `GOVERNMENT`. `companyName` is required unless the entity type is `GOVERNMENT`; `website` is optional; `stockSymbol` and `stockExchange` are required for `PUBLIC_PROFIT`. Use the registration response for the current vertical and stock-exchange values. EIN, address, and contact data are sensitive. Verify every value with the user and confirm before submission because initial brand registration may charge a one-time fee.
 
@@ -259,7 +259,7 @@ After every successful update, read the live chat settings again and summarize t
 
 ### Inquiry pipelines
 
-The pipeline setting actions are `get-organization-pipeline-mode`, `search-inquiry-pipelines`, `get-inquiry-pipeline`, `create-inquiry-pipeline`, `update-inquiry-pipeline`, `update-inquiry-pipeline-intake-field`, and `delete-inquiry-pipeline`. Use `../workspace-management/references/pipeline-management.md` for goal, outreach, stage-transition, and lifecycle rules. This section covers the settings tool boundary and nested configuration shape.
+The pipeline setting actions are `get-organization-pipeline-mode`, `search-inquiry-pipelines`, `get-inquiry-pipeline`, `create-inquiry-pipeline`, `update-inquiry-pipeline`, `update-inquiry-pipeline-intake-field`, and `delete-inquiry-pipeline`. Use `pipeline-management.md` for goal, outreach, stage-transition, and lifecycle rules. This section covers the settings tool boundary and nested configuration shape.
 
 `search-inquiry-pipelines` supports search, `sort_by` values `newest`, `oldest`, `name-asc`, `name-desc`, `completion-asc`, and `completion-desc`, filters for completion status, active state, and created-at date range, and pagination from 1 through 50 with a default of 15. Use the returned pipeline ID, then call `get-inquiry-pipeline` for the full normalized configuration. The get response includes `basic_info`, `intake_flow`, `communication`, `schedule`, `branding`, and `configuration`; it omits legacy flow and subflow fields.
 

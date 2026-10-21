@@ -1,6 +1,6 @@
 # Phase 3: flow-based pipeline to goal-based pipeline migration
 
-Use this phase for existing pipelines whose legacy outreach behavior is encoded as a flow. There is no skill-fleet or pipeline architecture checkpoint: the pipeline record remains the target primitive, and migration changes only its plain-language communication goal. Read the common [Legacy flow playbook](legacy-flow-playbook.md) for graph vocabulary and read Workspace Management's [Pipeline Management guidance](../workspace-management/references/pipeline-management.md) before authoring or updating a goal.
+Use this phase for existing pipelines whose legacy outreach behavior is encoded as a flow. There is no skill-fleet or pipeline architecture checkpoint: the pipeline record remains the target primitive, and migration changes only its plain-language communication goal. Read the common [Legacy flow playbook](legacy-flow-playbook.md) for graph vocabulary and read Workspace Management's [Pipeline Management guidance](../../workspace-management/references/pipeline-management.md) before authoring or updating a goal.
 
 ## Select and inspect one pipeline
 

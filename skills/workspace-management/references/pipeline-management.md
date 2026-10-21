@@ -5,11 +5,11 @@ description: Find, inspect, create, update, configure, or delete Z360 lead pipel
 
 # Pipeline management
 
-Read `../product-model/references/pipelines.md` for the pipeline definition. Use the authenticated Z360 action catalog for pipeline reads and writes. Share a Z360 navigation link only when returned by `get-navigable-routes`; use returned record IDs to fill placeholders.
+Read `../../product-model/references/pipelines.md` for the pipeline definition. Use the authenticated Z360 action catalog for pipeline reads and writes. Share a Z360 navigation link only when returned by `get-navigable-routes`; use returned record IDs to fill placeholders.
 
 ## Choose the organization's mode
 
-Before creating a pipeline or choosing status transitions, read `../product-model/contrasts/work-items-vs-inquiries.md`. If a known inquiry or Work Item already establishes the mode for a record-specific task, use that mode. Otherwise, call `z360-read-get-organization-pipeline-mode` as described below. Follow only the matching section when writing a goal or interpreting statuses. Action names that contain `inquiry` do not determine the mode.
+Before creating a pipeline or choosing status transitions, read `../../product-model/contrasts/work-items-vs-inquiries.md`. If a known inquiry or Work Item already establishes the mode for a record-specific task, use that mode. Otherwise, call `z360-read-get-organization-pipeline-mode` as described below. Follow only the matching section when writing a goal or interpreting statuses. Action names that contain `inquiry` do not determine the mode.
 
 ## Write a pipeline goal
 
@@ -17,7 +17,7 @@ Use this section when the fresh create or update schema accepts `goal`. If it do
 
 ### Define the goal
 
-Read `../workspace-management/references/skill-management.md` before writing or substantially revising a goal. Ask the user for the pipeline's purpose, target context, stages, stage-transition evidence, messages and channels, follow-up cadence, business actions, stop conditions, terminal outcomes, and exception handling. Ask about missing business rules instead of assuming them. Before saving, confirm the trigger, intended outcome, and what success means. Write a declarative, business-readable goal that answers:
+Read `skill-management.md` before writing or substantially revising a goal. Ask the user for the pipeline's purpose, target context, stages, stage-transition evidence, messages and channels, follow-up cadence, business actions, stop conditions, terminal outcomes, and exception handling. Ask about missing business rules instead of assuming them. Before saving, confirm the trigger, intended outcome, and what success means. Write a declarative, business-readable goal that answers:
 
 - What happens when an inquiry or Work Item enters the pipeline?
 - Which message, action, or channel applies at each step, and when does a follow-up occur?
@@ -32,11 +32,11 @@ Read the current stage and status together. A stage name alone does not prove co
 
 ### Inquiry mode
 
-Read `../product-model/references/inquiries.md`. Write the goal and example flow around the inquiry's stages and statuses. When the pipeline goal is achieved, use its final stage and set the inquiry status to `Secured`. `Secured` means the goal was achieved, not necessarily that a new customer was acquired. Use `Dropped`, `Declined`, or `Idle` only when the goal, conversation, user, or product state establishes that outcome.
+Read `../../product-model/references/inquiries.md`. Write the goal and example flow around the inquiry's stages and statuses. When the pipeline goal is achieved, use its final stage and set the inquiry status to `Secured`. `Secured` means the goal was achieved, not necessarily that a new customer was acquired. Use `Dropped`, `Declined`, or `Idle` only when the goal, conversation, user, or product state establishes that outcome.
 
 ### Work mode
 
-Read `../product-model/references/work-items.md`. Write the goal and example flow around the Work Item's stages, stakeholders, and statuses. When the pipeline goal is achieved, use its final stage and set the Work Item status to `completed`. Use `failed` only when the goal's failure or stop condition is confirmed. Do not use inquiry statuses in a Work goal.
+Read `../../product-model/references/work-items.md`. Write the goal and example flow around the Work Item's stages, stakeholders, and statuses. When the pipeline goal is achieved, use its final stage and set the Work Item status to `completed`. Use `failed` only when the goal's failure or stop condition is confirmed. Do not use inquiry statuses in a Work goal.
 
 #### Configure sender channels
 

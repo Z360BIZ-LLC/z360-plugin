@@ -7,7 +7,7 @@ Use this phase for legacy abilities only. Its first checkpoint is a brief audit,
 1. Resolve z360-read-search-legacy-abilities in the current Z360 action catalog, fetch its fresh schema, and execute it with status: "all". Use the existing maximum page limit and paginate until every active and inactive ability is inventoried. Include total_count when the schema supports it.
 2. Show a compact audit of every ability: ID, name, description or purpose, active state, registration requirement, draft state, and missing-action state. Include inactive abilities in the audit even though they are not selected for migration by default.
 3. Keep this first pass shallow. Use the compact discovery metadata and any returned warning summary to identify likely behavior domains, overlap, and risk, but do not fetch the complete flow for every ability or perform a detailed node-by-node conversion before the architecture checkpoint.
-4. Read ../workspace-management/SKILL.md and ../workspace-management/references/skill-management.md. Read the existing /skills/org/ entries and relevant system skills, especially customer-communication, to identify capabilities that can be reused instead of recreated.
+4. Read ../../workspace-management/SKILL.md and ../../workspace-management/references/skill-management.md. Read the existing /skills/org/ entries and relevant system skills, especially customer-communication, to identify capabilities that can be reused instead of recreated.
 
 ## Propose the skill fleet
 

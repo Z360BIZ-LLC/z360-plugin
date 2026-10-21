@@ -5,7 +5,7 @@ description: Use when the user wants to connect Gmail or Outlook as a Z360 email
 
 # Email account connections
 
-Read `../product-model/SKILL.md` before interpreting email accounts or collections. Use this reference for Settings → Emails connections. For an app's Ask Z tools or automation triggers, use `../workspace-management/references/app-connection-management.md` instead.
+Read `../../product-model/SKILL.md` before interpreting email accounts or collections. Use this reference for Settings → Emails connections. For an app's Ask Z tools or automation triggers, use `app-connection-management.md` instead.
 
 Use the email account flow for inbox, sending, receiving, conversations, shared mailboxes, and email collections. Use the app integration flow when the user asks for tools, triggers, automations, or Expert actions. Ask one concise choice only when the surrounding context does not establish either goal.
 

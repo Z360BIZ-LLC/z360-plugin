@@ -2,7 +2,7 @@
 
 Task ID: `live_chat_widget`
 
-Read the live chat widget section of `../workspace-management/references/workspace-settings.md`. Use the Z360 action group and fetch a fresh schema before every action.
+Read the live chat widget section of `../workspace-settings.md`. Use the Z360 action group and fetch a fresh schema before every action.
 
 1. Call `z360-read-get-live-chat-settings` and summarize the current settings.
 2. Ask which content, appearance, and conversation settings the user wants to change.

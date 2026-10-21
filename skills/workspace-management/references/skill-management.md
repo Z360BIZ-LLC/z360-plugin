@@ -5,7 +5,7 @@ description: Create, inspect, update, organize, and delete reusable Z360 skills 
 
 # Skill management
 
-Read `../product-model/contrasts/skills-vs-automations.md` when deciding whether the request needs a reusable skill or a scheduled or event-driven automation, and read `../product-model/references/experts.md` when the request may need a distinct Expert profile. This reference covers authoring and managing skills through Ask Z and the Skills UI; it does not redefine the product model.
+Read `../../product-model/contrasts/skills-vs-automations.md` when deciding whether the request needs a reusable skill or a scheduled or event-driven automation, and read `../../product-model/references/experts.md` when the request may need a distinct Expert profile. This reference covers authoring and managing skills through Ask Z and the Skills UI; it does not redefine the product model.
 
 Create a skill for work that will recur and keep a one-off request in the current conversation. The root assistant authors skills through Ask Z, and the Skills UI catalogs and previews them after they are written. A skill can be organization-owned, user-owned, or owned by one Expert; expert-owned skills are explained in `expert-management.md` and must remain under that Expert's scope rather than being saved as an organization or user skill.
 

@@ -5,7 +5,7 @@ description: Handle requests from Work Item threads and customer replies in conv
 
 # Handle Work Item requests in the Inbox
 
-The Work Item thread coordinates the pipeline goal and records progress. This Inbox thread manages its conversation and sends customer messages. Read `../product-model/references/work-items.md` and `../product-model/references/pipelines.md` when you need their record and status definitions.
+The Work Item thread coordinates the pipeline goal and records progress. This Inbox thread manages its conversation and sends customer messages. Read `../../product-model/references/work-items.md` and `../../product-model/references/pipelines.md` when you need their record and status definitions.
 
 ## Check a request from Work
 

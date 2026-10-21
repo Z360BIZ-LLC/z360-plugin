@@ -2,7 +2,7 @@
 
 Task ID: `ten_dlc_registration`
 
-Read `../workspace-management/references/a2p-10dlc.md` before using A2P tools.
+Read `../a2p-10dlc.md` before using A2P tools.
 
 Check the current registration and temporary SMS state first. Briefly explain 10DLC. If temporary SMS is active, state its expiry date and remaining time. Then offer **Start now** or **Do later**.
 

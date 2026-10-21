@@ -5,7 +5,7 @@ description: Build a read-only background or complete audit for a Z360 contact t
 
 # Contact audit
 
-Use this reference to build contact context without editing records. It covers identity, conversations, messages, notes, reminders, inquiries, tickets, and open work. Read `../product-model/references/contacts.md` and [contacts vs identifiers](../../product-model/contrasts/contacts-vs-identifiers.md) when matching identity data. Read [team members vs contacts](../../product-model/contrasts/team-members-vs-contacts.md) when interpreting ownership or assignee fields. Read `../product-model/references/inbox.md` for conversations and messages, and [tickets](../../product-model/references/tickets.md), [inquiries](../../product-model/references/inquiries.md), or [notes and reminders](../../product-model/references/notes-and-reminders.md) when interpreting linked records.
+Use this reference to build contact context without editing records. It covers identity, conversations, messages, notes, reminders, inquiries, tickets, and open work. Read `../../product-model/references/contacts.md` and [contacts vs identifiers](../../product-model/contrasts/contacts-vs-identifiers.md) when matching identity data. Read [team members vs contacts](../../product-model/contrasts/team-members-vs-contacts.md) when interpreting ownership or assignee fields. Read `../../product-model/references/inbox.md` for conversations and messages, and [tickets](../../product-model/references/tickets.md), [inquiries](../../product-model/references/inquiries.md), or [notes and reminders](../../product-model/references/notes-and-reminders.md) when interpreting linked records.
 
 ## Choose the audit scope
 
