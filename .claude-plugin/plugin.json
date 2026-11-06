@@ -1,7 +1,6 @@
 {
   "name": "z360",
-  "displayName": "Z360",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Work with your Z360 organization from your AI app: find and run Z360 actions for contacts, inbox, tickets and inquiries.",
   "author": {
     "name": "Z360",
@@ -17,8 +16,5 @@
     "tickets"
   ],
   "icon": "./logo.png",
-  "documentationUrl": "https://docs.z360.biz",
-  "supportUrl": "https://z360.biz/contact",
-  "privacyPolicyUrl": "https://z360.biz/privacy-policy",
-  "termsOfServiceUrl": "https://z360.biz/terms"
+  "privacyPolicyUrl": "https://z360.biz/privacy-policy"
 }

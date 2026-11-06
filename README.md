@@ -13,7 +13,7 @@ Connect your AI app to [Z360](https://z360.biz) and work with your organization'
 
 ## Setup
 
-1. Install the plugin.
+1. Install the plugin: `/plugin install z360 --marketplace Z360BIZ-LLC/z360-plugin`
 2. When the AI app asks, sign in with your Z360 account and choose an organization.
 3. Ask things like "find the contact John Smith" or "show my open tickets".
 

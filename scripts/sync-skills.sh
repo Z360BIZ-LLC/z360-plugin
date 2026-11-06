@@ -17,7 +17,7 @@ for skill in "${SKILLS[@]}"; do
   test -f "$TMP/$SRC/$skill/SKILL.md"
 done
 
-OUTPUT="$(mktemp -d "${TMPDIR:-/tmp}/z360-upstream-skills.XXXXXX")"
+OUTPUT="$(mktemp -d -t z360-upstream-skills.XXXXXX)"
 mkdir -p "$OUTPUT/skills"
 for skill in "${SKILLS[@]}"; do
   cp -R "$TMP/$SRC/$skill" "$OUTPUT/skills/$skill"
