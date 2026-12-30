@@ -1,0 +1,56 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "z360",
+  "version": "0.2.0",
+  "description": "Z360 is a business AI platform where your people and AI work together. Use it from your AI app: hand work to your AI team, answer customers, and manage contacts, customer requests and what your AI knows.",
+  "author": {
+    "name": "Z360",
+    "url": "https://z360.biz"
+  },
+  "homepage": "https://z360.biz",
+  "repository": "https://github.com/Z360BIZ-LLC/z360-plugin",
+  "keywords": [
+    "z360",
+    "business-ai",
+    "ai-agents",
+    "crm",
+    "unified-inbox",
+    "contacts",
+    "customer-requests",
+    "customer-support",
+    "automation",
+    "knowledge-base",
+    "ai-skills",
+    "follow-ups"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Z360",
+        "shortDescription": "AI team, inbox and CRM",
+        "longDescription": "Z360 is a business AI platform: one workspace where your people and AI work together across your inbox, customer records and connected apps. This plugin brings that workspace into your AI app, in plain language.\n\nHand an ongoing job to your Z360 AI team. Read and reply to customer conversations from one inbox. Find and update contacts and companies, and review and respond to customer requests. Teach your AI how your business runs by adding to the knowledge base and by creating skills and experts, so the AI that answers your customers in Z360 follows your rules. Create and run automations, build dashboards, and review workspace, phone, email and live chat settings.\n\nYou sign in with your Z360 account, and the plugin only reaches what your Z360 role allows. Placing calls, purchases, paid registrations and app connections are done in the Z360 app, not through this plugin.",
+        "developerName": "Z360",
+        "category": "Productivity",
+        "capabilities": [
+          "Hand an ongoing job to your Z360 AI team",
+          "Read and reply to customer conversations from one inbox",
+          "Teach your AI with knowledge base items, skills and experts",
+          "Create and run automations",
+          "Find and update contacts and companies",
+          "Review and respond to customer requests",
+          "Build dashboards and review workspace settings"
+        ],
+        "websiteURL": "https://z360.biz",
+        "privacyPolicyURL": "https://z360.biz/privacy-policy",
+        "termsOfServiceURL": "https://z360.biz/terms",
+        "defaultPrompt": [
+          "Show the Z360 conversations still waiting for a reply and draft an answer for each.",
+          "Add this refund policy to the Z360 knowledge base so our AI answers from it.",
+          "Find the contact John Smith in Z360 and show their recent conversations."
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

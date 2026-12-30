@@ -1,7 +1,7 @@
 {
   "name": "z360",
-  "version": "0.1.2",
-  "description": "Work with your Z360 organization from your AI app: find and run Z360 actions for contacts, inbox, tickets and inquiries.",
+  "version": "0.2.0",
+  "description": "Z360 is a business AI platform where your people and AI work together. Use it from your AI app: hand work to your AI team, answer customers, and manage contacts, customer requests and what your AI knows.",
   "author": {
     "name": "Z360",
     "url": "https://z360.biz"
@@ -10,11 +10,18 @@
   "repository": "https://github.com/Z360BIZ-LLC/z360-plugin",
   "keywords": [
     "z360",
+    "business-ai",
+    "ai-agents",
     "crm",
+    "unified-inbox",
     "contacts",
-    "inbox",
-    "tickets"
+    "customer-requests",
+    "customer-support",
+    "automation",
+    "knowledge-base",
+    "ai-skills",
+    "follow-ups"
   ],
-  "icon": "./logo.png",
+  "icon": "./assets/logo.png",
   "privacyPolicyUrl": "https://z360.biz/privacy-policy"
 }
