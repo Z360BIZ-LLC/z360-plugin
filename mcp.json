@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "z360": {
+      "type": "streamable-http",
+      "url": "https://beta.z360.biz/mcp/connector",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://beta.z360.biz/oauth/authorize",
+            "tokenUrl": "https://beta.z360.biz/oauth/token",
+            "registrationUrl": "https://beta.z360.biz/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": ["mcp:use"]
+          }
+        }
+      }
+    }
+  }
+}

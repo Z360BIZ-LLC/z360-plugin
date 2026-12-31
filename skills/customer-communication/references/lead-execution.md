@@ -13,7 +13,7 @@ The pipeline `goal` is the playbook for that cadence, including its objective, m
 
 ## Actions
 
-Commonly needed here: get conversation context, get active lead, search messages, send conversation message, update the lead, search knowledge base, and—when the goal calls for it—place an outbound call. This list is indicative, not exhaustive; discover anything else through the authenticated action catalog.
+Commonly needed here: get conversation context, get active lead, search messages, send conversation message, update the lead, and search knowledge base. This list is indicative, not exhaustive; each operation is its own tool on the Z360 server.
 
 ## Lead status guardrails
 
@@ -31,7 +31,7 @@ The first job is to understand the lead's current pipeline and actual conversati
 4. Compare the pipeline goal, the pipeline stages, the lead's recorded stage/status, and the conversation evidence. Treat the recorded stage as a hint, not conclusive proof; infer the actual lifecycle position from what happened in the conversation.
 5. Decide whether the lead is just starting, already in a particular phase, waiting for a response, terminal, or blocked by missing information. Continue the goal from that point onward rather than replaying completed outreach.
 
-If the lead, pipeline, stage, conversation, or goal cannot be resolved, do not invent a value or begin outreach. Gather the missing context through the action catalog or ask the user when the business decision is unavailable from Z360.
+If the lead, pipeline, stage, conversation, or goal cannot be resolved, do not invent a value or begin outreach. Gather the missing context with the Z360 read tools or ask the user when the business decision is unavailable from Z360.
 
 ## Execute the next part of the goal
 
@@ -47,7 +47,7 @@ If a new inbound contact message triggered this run, continue the pipeline goal 
 
 Treat the pipeline `goal` as the source of strategy. The conversation and lead records tell you what has already happened; the goal tells you what should happen next and what outcome completes the cadence.
 
-Use action names and slugs from the goal when they are already provided and current. Otherwise, discover the capability through the authenticated action catalog and read its current schema before executing it. Use exact returned identifiers and report only outcomes the action confirms.
+A goal written for the Z360 agent may name an action by its catalog slug; the matching tool here is usually the slug without its `z360-read-` or `z360-write-` prefix. Call that tool when it is connected and follow its input schema. When the goal names an action that is not connected here, report the gap and do not substitute another tool. Use exact returned identifiers and report only outcomes the tool confirms.
 
 ## Follow-up cadence
 
@@ -57,7 +57,7 @@ When the user returns, inspect new conversation activity and the lead's current 
 
 ## Outbound calls
 
-When the goal reaches a step that phones the lead, read `outbound-calling.md` first and follow it—it covers placing the call, waiting for it to finish, and reading the outcome. Use the call brief the pipeline goal already carries as that call's goal; do not invent one, and do not ask the user for details the goal should have supplied. Never place a call the goal did not ask for, and never on an email pipeline.
+Calls cannot be placed from this connection. When the goal reaches a step that phones the lead, report that step to the user and do not substitute another action. Never treat the step as done.
 
 ## Escalating to a human
 

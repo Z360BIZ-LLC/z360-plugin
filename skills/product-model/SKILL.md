@@ -7,7 +7,7 @@ description: Explain Z360's product model, terminology, records, relationships, 
 
 ## Host and Z360 boundaries
 
-This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
+This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Z360 operations are separate tools on the connected Z360 server. Call each tool by its name and follow its own description and input schema. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
 
 This skill explains what Z360 objects mean and how they relate. It is a conceptual reference, not a task workflow.
 
@@ -21,7 +21,7 @@ A Z360 user is an internal employee or collaborator acting inside the organizati
 
 Classify the request before opening references. Read one direct domain reference when the request concerns a specific object. Read one contrast guide only when two objects could plausibly satisfy the same need. Do not open every reference or every contrast by default. When a request crosses domains, open the smallest set of direct references that explains those relationships, then stop.
 
-An organization uses either Inquiry mode or Work mode for its active pipeline workflow. If the mode is unclear, read [Work Items vs inquiries](contrasts/work-items-vs-inquiries.md) before choosing a record or status model.
+An organization's pipeline mode, Inquiry or Work, is the model for new executions. Existing inquiries can remain after an organization adopts Work. If the mode is unclear, read [Work Items vs inquiries](contrasts/work-items-vs-inquiries.md) before choosing a record or status model.
 
 The references below are conceptual definitions. Workspace-management references contain the operational workflows and current action details; keep those concerns separate.
 
@@ -31,7 +31,7 @@ The references below are conceptual definitions. Workspace-management references
 
 - [Inbox](references/inbox.md) covers conversations, threads, messages, channels, and timeline composition.
 - [Contacts](references/contacts.md) covers external people or businesses and their identity data.
-- [Tickets](references/tickets.md) covers durable work records and ownership.
+- [Legacy tickets](references/tickets.md) covers interpreting previously recorded issues.
 - [Inquiries](references/inquiries.md) covers leads, customer lifecycle, and pipeline-linked records.
 - [Work Items](references/work-items.md) covers the Work workflow, stages, statuses, and linked stakeholder conversations.
 - [Notes and reminders](references/notes-and-reminders.md) covers internal context and teammate follow-up.
@@ -47,9 +47,6 @@ The references below are conceptual definitions. Workspace-management references
 
 Open a contrast only when the choice is ambiguous. The guides are intentionally short and point back to the domain references for full definitions.
 
-- [Tickets vs notes](contrasts/tickets-vs-notes.md)
-- [Tickets vs reminders](contrasts/tickets-vs-reminders.md)
-- [Tickets vs inquiries](contrasts/tickets-vs-inquiries.md)
 - [Work Items vs conversations](contrasts/work-items-vs-conversations.md)
 - [Work Items vs inquiries](contrasts/work-items-vs-inquiries.md)
 - [Contacts vs conversations](contrasts/contacts-vs-conversations.md)
@@ -63,13 +60,13 @@ Open a contrast only when the choice is ambiguous. The guides are intentionally 
 
 ## Core model
 
-Contacts represent external identity. Inbox conversations represent interaction history, and messages are timeline items inside them. Tickets, inquiries, notes, and reminders are business records that can attach to a conversation without becoming separate threads.
+Contacts represent external identity. Inbox conversations represent interaction history, and messages are timeline items inside them. Inquiries, notes, and reminders are business records that can attach to a conversation without becoming separate threads. Requests collect human input or follow-up. Tickets are retained legacy issue records.
 
 Work mode uses Work Items to coordinate a pipeline goal across linked conversations.
 
 Team members are internal organization users who can own, receive, or manage work. Integrations, action groups, knowledge-base content, Experts, skills, automations, and Library files are configuration or assistance surfaces rather than customer identities.
 
-Skills are reusable, progressively disclosed procedures. Experts are focused subagent profiles. Automations are saved trigger contracts that start the main agent on a schedule or event. Pipelines configure lifecycles; an inquiry or Work Item records one execution, depending on the organization's mode.
+Skills are reusable, progressively disclosed procedures. Experts are focused subagent profiles. Automations are saved trigger contracts that start the main agent on a schedule or event. Pipelines configure lifecycles; an inquiry or Work Item records one execution using its own record model.
 
 ## Action groups, actions, and schemas
 
@@ -82,7 +79,7 @@ The action group, action, and schema describe capability access, not a customer 
 ## Shared relationships
 
 - A contact is the party, a conversation is the thread, and a message is one timeline item.
-- A conversation provides context, while a ticket, inquiry, note, or reminder gives that context a business purpose.
+- A conversation provides context, while a request, inquiry, note, or reminder gives that context a business purpose.
 - Customer-facing messages and internal notes are different kinds of timeline content.
 - An inquiry tracks customer lifecycle, while the contact supplies external identity.
 - The knowledge base is organization-authored reference material, while memory is retained context about people, organizations, or prior interactions.

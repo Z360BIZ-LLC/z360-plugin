@@ -4,7 +4,7 @@ The Inbox is the customer-interaction surface for conversations, messages, inter
 
 ## Conversations and messages
 
-A message is a timeline item inside a conversation. Common message types are `text`, `composition`, `ai_log`, `ai_tool`, `phone_call`, and `fax`. A `composition` connects a business record such as a ticket, inquiry, note, or reminder to the conversation. One thread can therefore contain several business records without creating several threads.
+A message is a timeline item inside a conversation. Common message types are `text`, `composition`, `ai_log`, `ai_tool`, `phone_call`, and `fax`. A `composition` connects a business record such as a request, inquiry, note, or reminder to the conversation. One thread can therefore contain several business records without creating several threads.
 
 The conversation channel describes how the organization communicates with the contact. Z360 supports SMS, email, live chat, and phone conversations. Phone activity can appear in a phone conversation, while text messaging on that number remains an SMS interaction. A phone conversation with the same channel and recipient combination reuses the existing thread; email can produce separate threads even when the sender and recipient are unchanged.
 
@@ -14,7 +14,7 @@ Outbound text belongs in an existing email, phone, or live-chat conversation, an
 
 ## Thread boundaries
 
-A conversation is the right home for an interaction that belongs to an existing customer thread. Tickets, inquiries, notes, and reminders can be attached to that thread as composition messages. A new thread represents a genuinely separate exchange, not merely a new record about an existing exchange.
+A conversation is the right home for an interaction that belongs to an existing customer thread. Requests, inquiries, notes, and reminders can be attached to that thread as composition messages. A new thread represents a genuinely separate exchange, not merely a new record about an existing exchange.
 
 Replies in the Claude or ChatGPT conversation address the internal user; they are not Z360 customer messages. Customer-facing messages, internal notes, and AI activity should remain distinct in the timeline.
 

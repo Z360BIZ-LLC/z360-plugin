@@ -1,64 +1,34 @@
 ---
 name: app-connection-management
-description: Use when the user wants to discover app integrations and their actions or triggers, connect an app, or remove a configured app, custom API, or custom MCP server.
+description: Use when the user wants to connect an app, use a custom API or custom MCP builder, or remove a configured app, custom API, or custom MCP server.
 ---
 
 # App integration management
 
-Read `../../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Use the authenticated Z360 action catalog for discovery and removal, and guide the user to Z360 for setup. The live tool schemas are authoritative.
+Read `../../product-model/SKILL.md` before interpreting integrations, action groups, or custom connections. Browsing the app catalog, connecting an app, and removing one are done in the Z360 app, not through this connection. Your part is to guide the user to the right screen and to check the result afterward.
 
 ## Choose app integration or email account
 
-Use app integrations when Ask Z or AI Studio needs an app's tools, triggers, automations, or Expert actions. This includes Composio apps and custom API/MCP builders.
+Use app integrations when Ask Z or AI Studio needs an app's tools, triggers, automations, or Expert actions. This includes pre-built apps and the custom API/MCP builders.
 
 For Gmail or Outlook inbox, sending, receiving, conversations, shared mailboxes, or email collections, read `email-account-management.md`.
 
-## Discover before connection
-
-1. Call `search-integrations` with the app name or desired capability. Results include `id`, `name`, `description`, `authentication_type`, `auth_fields`, `actions_count`, and `triggers_count` by default.
-2. If multiple results are plausible, resolve the user's intended app. Use authentication type and field definitions to explain the setup requirements; do not assume OAuth always has no fields.
-3. To browse a pre-built app's catalog, choose the relevant tool below. A connected account or action group is not required.
-
-| Request | Tool | Required input |
-| --- | --- | --- |
-| Available actions | `search-integration-actions` | Numeric `integration_id` from `search-integrations` |
-| Available triggers | `search-integration-triggers` | Numeric `integration_id` from `search-integrations` |
-
-Both tools accept optional `query`, `page`, `per_page`, and `includes: ["total_count"]`. They return paginated results containing `integration_id`, `integration_name`, `name`, and `description`. Follow pagination when more results are needed. These catalog results describe capabilities; they do not provide executable action slugs or automation trigger configuration.
-
 ## Open app setup
 
-Use `get-navigable-routes` to find the relevant Z360 setup page. Share only a returned URL and ask the user to complete authorization or setup there. If no suitable route is available, direct the user to AI Studio in Z360 without inventing a URL.
+Use `get-navigable-routes` to find the relevant Z360 setup page. Share only a returned URL and ask the user to choose the app and complete authorization or setup there. If no suitable route is available, direct the user to AI Studio in Z360 without inventing a URL.
 
-After the user finishes, verify the configured group with `search-action-groups`, resolving the correct account and ownership if several match. A link alone does not establish a connection.
+The custom API and custom MCP builders are on the same screen. The user enters the endpoint or server details and chooses authentication during setup. Never ask the user to paste credentials into this conversation.
 
-## Custom API and custom MCP
-
-Search for `custom API` or `custom MCP` with `search-integrations`. These setup options have exact IDs `custom-api` and `custom-mcp`, `authentication_type: null`, empty `auth_fields`, and zero catalog action/trigger counts.
-
-Their `configuration_fields` list describes the existing setup form:
-
-- Custom API: `name`, `description`, `authentication`, `headers`, `method`, `endpoint`, `arguments`.
-- Custom MCP: `name`, `ownership`, `server_url`, `transport`, `authentication`, `headers`, `tools`.
-
-These are field names, not an input schema with required flags or allowed values. Direct the user to the corresponding builder in Z360 using a verified navigation link when available. The user chooses authentication during setup. Do not send builder IDs to the numeric catalog search tools; custom builders have no pre-connection catalog. After setup, discover their configured groups and actions with `search-action-groups` and `search-actions`.
+A link alone does not establish a connection. After the user finishes, treat the app as connected only when a Z360 read shows it.
 
 ## Use connected capabilities
 
-For execution, resolve the visible configured `group_id` with `search-action-groups`, then call `search-actions` within that group. Use its returned `action_slug` and `group_id` with `get-action-schema` before constructing `execute-action` arguments. Integration IDs identify catalog apps; group IDs identify configured connections and must not be substituted for each other.
+A connected app's actions run inside Z360, for Ask Z, Experts, skills, and automations. They are not tools on this connection, so do not offer to run them from here.
 
-For an automation, follow `automation-management.md`. Use `get-automation-options` to resolve usable trigger and action-group identifiers after connection, then `get-automation-trigger-config` for required trigger fields. A catalog trigger name is not a configured automation trigger identifier.
+For an automation, follow `automation-management.md`. `get-automation-options` returns the usable trigger and action-group identifiers after connection, and `get-automation-trigger-config` returns the required trigger fields. A trigger's display name is not a configured automation trigger identifier.
+
+For an Expert, follow `expert-management.md` to give the Expert access to the connection.
 
 ## Remove configured apps
 
-Resolve the exact visible target and explain the scope before calling `remove-integration`. An explicit user request to remove that resolved target is authorization; ask for clarification when the target or scope is unclear.
-
-| `target_type` | `target_id` | Removal scope |
-| --- | --- | --- |
-| `connected_integration` | Numeric `group_id` from `search-action-groups` | One configured Composio connection |
-| `custom_mcp` | Numeric custom MCP `group_id` from `search-action-groups` | The custom MCP server and its imported actions |
-| `custom_api` | Exact `action_slug` from `search-actions` in the relevant visible group | One custom API action |
-
-Individual action removal is supported only for custom APIs. For Composio or custom MCP, removal applies to the connection/server group. A custom API slug must identify exactly one visible custom API action; if removal reports not found or an ambiguous slug, resolve the target again rather than guessing an ID or deleting a broader group.
-
-Report success only after the removal tool succeeds. If it fails, preserve the distinction between a missing/inaccessible target and a provider disconnection failure, and explain the next step using the actual response.
+Removal is done in the Z360 app. Explain the scope before the user removes anything: removing a connected app or a custom MCP server removes the whole connection and its actions, while a custom API action is removed one at a time. Automations and Experts that used the connection lose it. Share the page with a link from `get-navigable-routes`, and report the app as removed only after the user confirms it.
