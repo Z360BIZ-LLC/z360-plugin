@@ -5,7 +5,7 @@ description: Create, inspect, update, organize, and delete reusable Z360 skills 
 
 # Skill management
 
-The paths and `tools`, `do`, and `goto` formats below describe skills stored and executed inside Z360, not host plugin files or executable Claude/ChatGPT syntax. First discover whether the Z360 catalog exposes scoped skill listing, reading, and writing. Use only those remote actions and their returned schemas. If required operations are unavailable, provide the proposed skill text and ownership as a draft for application in Ask Z or the Z360 Skills UI. Do not read or write host `/skills/` paths, infer that remote files are absent, or claim the draft is installed. Pause any migration phase that requires a verified write; other independently supported work may continue.
+The paths and `tools`, `do`, and `goto` formats below describe skills stored and executed inside Z360, not host plugin files or executable Claude/ChatGPT syntax. Organization and user skills are read and written with `search-skills`, `get-skill-file`, `create-skill`, `update-skill-file`, and `delete-skill`. Use only those tools and their input schemas. If required operations are unavailable, provide the proposed skill text and ownership as a draft for application in Ask Z or the Z360 Skills UI. Do not read or write host `/skills/` paths, infer that remote files are absent, or claim the draft is installed. Pause any migration phase that requires a verified write; other independently supported work may continue.
 
 Read `../../product-model/contrasts/skills-vs-automations.md` when deciding whether the request needs a reusable skill or a scheduled or event-driven automation, and read `../../product-model/references/experts.md` when the request may need a distinct Expert profile. This reference covers authoring and managing skills through Ask Z and the Skills UI; it does not redefine the product model.
 
@@ -29,7 +29,7 @@ For example, for an Expert returned with `id: 563` and `runtime_id: test_subagen
 
 ## Delete a skill or one of its files
 
-Find the Delete Skill action in the Z360 group action catalog and use the exact agent-visible `virtual_path`. Deleting a skill's `SKILL.md` deletes the entire skill and all reference files. Deleting another file removes only that file. Confirm the exact path and consequence with the user before calling the action.
+Use `delete-skill` with the exact `virtual_path` returned by `search-skills`. Deleting a skill's `SKILL.md` deletes the entire skill and all reference files. Deleting another file removes only that file. Confirm the exact path and consequence with the user before calling it.
 
 ## Clarify the requirement
 
@@ -46,14 +46,13 @@ Play the procedure back in plain language and get explicit confirmation before a
 
 ## Resolve every action
 
-The authenticated action catalog is available to the root assistant. For each catalog action:
+A skill stored in Z360 runs inside Z360. There, each action is declared by its Z360 reference, a `group_id` and an `action_slug`, not by a tool name from this connection. This connection has no tool that looks those references up, so for each action:
 
-1. Use `search-action-groups` and `search-actions` to find the real action.
-2. Call `get-action-schema` immediately before recording its parameters.
-3. Record the exact `group_id` and `action_slug` returned by the catalog.
-4. Use only fields in the returned schema; never invent names, ids, or enum values.
+1. Take the `group_id` and `action_slug` only from a Z360 record read in this conversation, such as an existing skill file or an Expert that already uses the action.
+2. Use only parameters the action is known to accept; never invent names, ids, or enum values.
+3. When a reference cannot be read from Z360, leave the action out of `tools`, describe the step in prose, and tell the user that the declaration must be completed in Ask Z.
 
-Declare only actions verified in the current catalog. Do not invent internal tool declarations or assume that an Ask Z built-in is available through this plugin. For a conversation-scoped action, resolve the intended Z360 conversation through catalog search/read operations. Use `get-conversation-id` only in a Z360 runtime where an actual current-conversation context is established; a Claude or ChatGPT chat ID is not a Z360 conversation ID. Keep action-group access and connection-specific details accurate for the scope in which the skill will run.
+Do not declare a tool from this connection as a skill action, and do not assume that an Ask Z built-in is available here. For a conversation-scoped action, resolve the intended Z360 conversation with the conversation search and read tools. Use `get-conversation-id` only in a skill that runs where a current Z360 conversation is established; a Claude or ChatGPT chat ID is not a Z360 conversation ID. Keep action-group access and connection-specific details accurate for the scope in which the skill will run.
 
 ## Write one entry point
 
@@ -64,7 +63,7 @@ Write exactly one `SKILL.md` in the chosen scope. Keep the entry point concise a
 name: <kebab-case-name>
 description: <what it does and when to use it>
 tools:
-  - name: <catalog action name>
+  - name: <action name>
     group_id: <real group id>
     action_slug: <real action slug>
 ---
@@ -76,7 +75,7 @@ For a conversation-scoped action, use this shape:
 
 ````
 ## Get the conversation id
-Resolve the intended Z360 conversation through the catalog and verify its ID before the next action.
+Resolve the intended Z360 conversation and verify its ID before the next action.
 
 ```do create-note
 conversation_id: the id returned above
@@ -99,14 +98,14 @@ carry: the ids and confirmed values the next file's steps need
 
 Name the exact file whose steps run next, never the destination's `SKILL.md`, and use the scope prefix that file is saved under. Confirm the destination exists before recording it; a `goto` to a missing path ends the workflow silently.
 
-Gate `when` only on values the procedure reliably produces by that point. A condition that depends on an optional or best-effort step — a ticket that may fail to write, a field the user may decline — strands the handoff every time that step is skipped, and the work simply stops with no error. When the destination genuinely cannot run without a value, make the step that produces it a hard prerequisite earlier in the procedure rather than a condition here. List in `carry` everything the destination needs, so it does not re-ask for values already confirmed.
+Gate `when` only on values the procedure reliably produces by that point. A condition that depends on an optional or best-effort step — a record that may fail to write, a field the user may decline — strands the handoff every time that step is skipped, and the work simply stops with no error. When the destination genuinely cannot run without a value, make the step that produces it a hard prerequisite earlier in the procedure rather than a condition here. List in `carry` everything the destination needs, so it does not re-ask for values already confirmed.
 
 ## Save and verify
 
-Only if the required remote operations are available, write to `/skills/org/<skill-name>/SKILL.md`, `/skills/user/<skill-name>/SKILL.md`, or `/skills/experts/<expert-runtime-id>/<skill-name>/SKILL.md` with the cataloged filesystem tools. Read the file back after writing and verify:
+Create the skill with `create-skill`, which builds the entry point from the name, description, and instructions and saves it turned off. Add reference files and later edits with `update-skill-file`, sending the whole file each time. These tools cover organization and user skills; for an expert skill at `/skills/experts/<expert-runtime-id>/<skill-name>/SKILL.md`, hand the draft to the user as described at the top. Read each file back with `get-skill-file` and verify:
 
 1. The path and frontmatter match the confirmed scope, owner, and name. For an expert skill, confirm that the segment after `/skills/experts/` is exactly the selected Expert's `runtime_id` as returned by `search-experts` or `get-expert`, and not its numeric `id`.
-2. Every catalog action has real `group_id` and `action_slug` values.
+2. Every declared action has real `group_id` and `action_slug` values.
 3. Every ` ```do ` block names a declared tool.
 4. Every ` ```goto ` block names a path that exists, with a `when` the procedure can actually satisfy and a `carry` listing what the destination needs.
 5. Required schemas, branches, guardrails, and failure paths are present.
@@ -131,4 +130,4 @@ customer-follow-up/
 
 The parent `SKILL.md` should link to each file and explain its trigger, such as `/skills/org/customer-follow-up/references/email-follow-up.md` for an organization skill. Use the corresponding `/skills/user/` or `/skills/experts/<expert-runtime-id>/` prefix for other scopes. Do not create each reference as a separate top-level skill folder or expect it to appear in the root skill catalog.
 
-Apply the same authoring rules to a reference as to a parent skill. Clarify its trigger, outcome, branches, exact values, action requirements, confirmations, retries, and failure paths; resolve every catalog action and schema; use progressive-disclosure-friendly `do` blocks; and read the file back after writing. Do not create a reference for every small request or split a short skill artificially. Add this extra layer only when it clearly reduces context, separates a real workflow or variant, or keeps a large parent skill understandable. Keep references one level deep from `SKILL.md`; avoid chains of references that make the procedure difficult to discover. A ` ```goto ` handoff is not such a chain: the files it moves between are each one level deep, and it is the supported way to continue one request across skills.
+Apply the same authoring rules to a reference as to a parent skill. Clarify its trigger, outcome, branches, exact values, action requirements, confirmations, retries, and failure paths; resolve every action reference; use progressive-disclosure-friendly `do` blocks; and read the file back after writing. Do not create a reference for every small request or split a short skill artificially. Add this extra layer only when it clearly reduces context, separates a real workflow or variant, or keeps a large parent skill understandable. Keep references one level deep from `SKILL.md`; avoid chains of references that make the procedure difficult to discover. A ` ```goto ` handoff is not such a chain: the files it moves between are each one level deep, and it is the supported way to continue one request across skills.

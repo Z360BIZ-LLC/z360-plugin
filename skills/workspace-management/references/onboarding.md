@@ -5,7 +5,7 @@ description: Use when a customer starts, resumes, or reviews Z360 onboarding, in
 
 # Z360 onboarding
 
-Use the Z360 action catalog. Onboarding may continue across threads, so use task status returned by Z360 and organization context accessible through cataloged Z360 operations as the source of truth.
+Onboarding may continue across threads, so use task status returned by Z360 and organization context returned by the Z360 tools as the source of truth.
 
 ## Task lifecycle
 
@@ -25,11 +25,11 @@ Use only `todo`, `in_progress`, and `done`. Work only with tasks returned by `li
 
 ## Shared organization context
 
-The organization memory path identifies Z360 storage, not a file on the Claude or ChatGPT host. Before reading or saving it, discover catalog actions that explicitly support organization memory and inspect their schemas and scope. Use those actions only; do not use host filesystem or personal-memory tools. If remote read/write access is unavailable, collect or summarize confirmed context in this conversation and provide a proposed addition for the user to apply in Ask Z. Do not treat inaccessible memory as empty, claim it was saved, or mark a task requiring persistence complete. Return a verified Z360 navigation link when available.
+The organization memory path identifies Z360 storage, not a file on the Claude or ChatGPT host. Read or save it only with a connected Z360 tool that explicitly supports organization memory; do not use host filesystem or personal-memory tools. If remote read/write access is unavailable, collect or summarize confirmed context in this conversation and provide a proposed addition for the user to apply in Ask Z. Do not treat inaccessible memory as empty, claim it was saved, or mark a task requiring persistence complete. Return a verified Z360 navigation link when available.
 
-When cataloged organization-memory access is available, read existing context before asking for business information and save only confirmed reusable facts through the supported operation. Otherwise follow the handoff above and leave persistence-dependent tasks incomplete.
+When organization-memory access is available, read existing context before asking for business information and save only confirmed reusable facts through the supported operation. Otherwise follow the handoff above and leave persistence-dependent tasks incomplete.
 
-After `business_profile_ai_basics` and `knowledge_base` are `done`, and before starting `skills`, read [Onboarding presets](onboarding/presets.md) and run its selection workflow. A preset seeds the complete organization starting configuration once; the later Skills, Pipelines, Automations, and Ticket Configuration tasks customize and verify the relevant seeded resources. Seeding alone does not complete those tasks.
+After `business_profile_ai_basics` and `knowledge_base` are `done`, and before starting `skills`, read [Onboarding presets](onboarding/presets.md) and run its selection workflow. A preset seeds the complete organization starting configuration once; the later Skills, Pipelines, and Automations tasks customize and verify the relevant seeded resources. Seeding alone does not complete those tasks.
 
 For each seeded resource handled by a later task, follow [Customize a seeded resource](onboarding/presets.md#customize-a-seeded-resource) and call `read_preset_resource_guidelines` immediately before reviewing and customizing that resource.
 
@@ -43,13 +43,12 @@ Read only the reference for the selected task:
 4. `pipelines`: [Pipelines](onboarding/pipelines.md)
 5. `automations`: [Automations](onboarding/automations.md)
 6. `agent_setup`: [Agent setup](onboarding/agent-setup.md)
-7. `ticket_configuration`: [Ticket configuration](onboarding/ticket-configuration.md)
-8. `authenticated_email`: [Authenticated email](onboarding/authenticated-email.md)
-9. `phone_number`: [Phone number](onboarding/phone-number.md)
-10. `ten_dlc_registration`: [10DLC registration](onboarding/ten-dlc-registration.md)
-11. `team_members`: [Team members](onboarding/team-members.md)
-12. `live_chat_widget`: [Live chat widget](onboarding/live-chat-widget.md)
-13. `test_completed_setup`: [Test completed setup](onboarding/test-completed-setup.md)
+7. `authenticated_email`: [Authenticated email](onboarding/authenticated-email.md)
+8. `phone_number`: [Phone number](onboarding/phone-number.md)
+9. `ten_dlc_registration`: [10DLC registration](onboarding/ten-dlc-registration.md)
+10. `team_members`: [Team members](onboarding/team-members.md)
+11. `live_chat_widget`: [Live chat widget](onboarding/live-chat-widget.md)
+12. `test_completed_setup`: [Test completed setup](onboarding/test-completed-setup.md)
 
 ## Guardrails
 

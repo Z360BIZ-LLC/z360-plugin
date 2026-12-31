@@ -2,7 +2,7 @@
 
 Task ID: `agent_setup`
 
-Read `../workspace-settings.md`. Use the Z360 action group and fetch a fresh schema before every action.
+Read `../workspace-settings.md`. Agent settings are saved on the AI Studio Agent page in Z360, not through this connection. Guide the user through the choices below, share the page with a link from `get-navigable-routes`, and mark the task done only after the user confirms the settings were saved.
 
 ## Agent settings
 
@@ -14,13 +14,11 @@ The Agent name applies to both the Text Agent and Voice Agent.
 
 ### Channel settings
 
-1. Call `z360-read-get-agent-config` and review the Agent name and the Email, SMS, and Live Chat defaults.
+1. Ask the user to review the Agent name and the Email, SMS, and Live Chat defaults on the page.
 2. Explain that reasoning controls analysis depth and approval policy controls confirmation.
-3. Confirm the preferred values, then call `z360-write-update-agent-config` with the complete payload and current values preserved.
-4. Call `z360-read-get-agent-config` again and verify the saved settings.
+3. Help the user choose values, then ask them to save.
 
 ### Voice settings
 
-1. Call `z360-read-get-voice-config` and review the voice, personality, introduction, and language settings.
-2. Confirm the preferred values, then call `z360-write-update-voice-config` with the complete payload and current values preserved.
-3. Call `z360-read-get-voice-config` again and verify the saved Voice settings.
+1. Ask the user to review the voice, personality, introduction, and language settings on the page.
+2. Help the user choose values, then ask them to save.

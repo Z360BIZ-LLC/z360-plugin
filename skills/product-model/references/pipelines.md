@@ -2,7 +2,7 @@
 
 A pipeline is a reusable configuration for a customer lifecycle. It defines a repeatable outreach or qualification process rather than representing one contact, one conversation, or one execution record.
 
-A pipeline can describe a goal, stages, sources, channels, timing, stop conditions, and terminal outcomes. Its `goal` is the plain-language instruction for the business objective and lifecycle, not only the first message or one stage. The pipeline is the shared model; an inquiry or Work Item records one execution according to the organization's mode.
+A pipeline can describe a goal, stages, sources, channels, timing, stop conditions, and terminal outcomes. Its `goal` is the plain-language instruction for the business objective and lifecycle, not only the first message or one stage. The pipeline is the shared model; an inquiry or Work Item records one execution using that record's model. Existing inquiries keep their own execution model when the organization's default changes to Work.
 
 In Inquiry mode, stages describe where an inquiry is in the process. Status describes the broader state of the inquiry, and a stage change is not a status change. Inquiry statuses have these meanings:
 
@@ -12,7 +12,7 @@ In Inquiry mode, stages describe where an inquiry is in the process. Status desc
 - **Declined** means the contact or business declined the opportunity, so the cadence should not continue without a new instruction.
 - **Idle** means another inquiry occupies the conversation, so this inquiry cannot currently be active.
 
-Pipeline configuration can influence how outreach proceeds, when it stops, and how a completed or unsuccessful outcome is represented. It does not replace the conversation history, contact identity, ticket ownership, or inquiry record.
+Pipeline configuration can influence how outreach proceeds, when it stops, and how a completed or unsuccessful outcome is represented. It does not replace the conversation history, contact identity, team decisions, or inquiry record.
 
 Related domain: [inquiries and leads](inquiries.md).
 

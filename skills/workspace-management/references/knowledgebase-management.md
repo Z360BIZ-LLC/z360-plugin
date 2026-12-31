@@ -7,9 +7,9 @@ description: Manage Z360 knowledge base folders, documents, imports, moves, dele
 
 Use this workflow when onboarding or a direct user request calls for adding or managing knowledge from a website, supplied text, accessible attachments, or another source. Organize useful information into KB folders and full documents, then sync those documents so their content is available to the retrieval index.
 
-## Inspect the KB and available actions
+## Inspect the KB
 
-Find the Z360 action group with `search-action-groups` when its `group_id` is unknown, discover the KB actions in that group, and read each needed action's schema before using it. Start with `search-knowledge-base-items` using `parent_id: 0` and `get-knowledge-base-status` to see the existing tree and sync state. Inspect relevant folders and read existing documents with `get-knowledge-base-item`, which returns full content and folder breadcrumbs. Use the returned item IDs and the current action schemas for subsequent changes.
+Start with `search-knowledge-base-items` using `parent_id: 0` and `get-knowledge-base-status` to see the existing tree and sync state. Inspect relevant folders and read existing documents with `get-knowledge-base-item`, which returns full content and folder breadcrumbs. Use the returned item IDs for subsequent changes.
 
 The create, update, move, and delete KB actions manage the stored folders and documents. `sync-knowledge-base-item` syncs a document or a folder's unsynced descendant documents; `sync-knowledge-base` queues all unsynced documents. Document content is the text sent for retrieval, so include a clear topic heading, relevant context, and source attribution within each document. Check item or KB status after syncing to confirm the outcome.
 

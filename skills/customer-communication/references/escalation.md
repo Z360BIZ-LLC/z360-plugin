@@ -12,13 +12,13 @@ Do not trigger it for ordinary frustration, criticism, a legitimate complaint, a
 
 Once the threshold is met, stop all customer-facing work immediately. Do not reply, apologize, explain, de-escalate, ask a question, promise follow-up, send a closing message, place a call, or continue the current lead or communication workflow. Complete only the internal actions below, then end the turn without further contact-facing output.
 
-Use the authenticated Z360 action catalog for every operation. Reuse the current action group when known. Otherwise, discover the group with `search-action-groups`, find each operation with `search-actions`, read its current schema with `get-action-schema`, and execute it with `execute-action`. Never guess action slugs, fields, IDs, or assignment semantics.
+Call the Z360 tools directly for every operation. Never guess fields, IDs, or assignment semantics.
 
 Perform the internal workflow in this order:
 
-1. Read `dnd-and-blocking.md` to understand DND and blocking, then use `z360-write-update-identifier-communication-status` to enable DND for the current recipient identifier. Do not substitute blocking unless a separate policy or explicit instruction requires it.
+1. Read `dnd-and-blocking.md` to understand DND and blocking, then use `update-identifier-communication-status` to enable DND for the current recipient identifier. Do not substitute blocking unless a separate policy or explicit instruction requires it.
 2. Use `search-team-members` to find the best internal owner. Prefer one accountable member whose role covers support, customer success, operations, compliance, or management. If the organization has a clearly appropriate escalation group, select the smallest suitable set. Never select the contact, the AI agent, or an invented ID. If role information is ambiguous, prefer an organization owner or administrator returned by the search.
-3. Create one internal ticket attached to the current conversation, and assign it to the selected owner or owners. Include the contact ID when one exists, the identifier and conversation context, channel, incident time, concise reason for escalation, necessary exact wording, DND result, and AI-unassignment status. Preserve only the incident detail needed for internal review.
-4. Remove the AI assignment from the current conversation with the catalog's current unassignment action. This is an internal unassignment. It must not send a customer-facing leave or closing message.
+3. Record the incident in one internal note on the current conversation with `create-conversation-note`, and name the selected owner or owners in it. Include the contact ID when one exists, the identifier and conversation context, channel, incident time, concise reason for escalation, necessary exact wording, DND result, and AI-unassignment status. Preserve only the incident detail needed for internal review.
+4. Remove the AI assignment from the current conversation with the conversation update tool. This is an internal unassignment. It must not send a customer-facing leave or closing message.
 
-Verify each result before proceeding. If an internal action fails or times out, do not resume the conversation or send a recovery message. Keep DND enabled when it succeeded, record the failed step in the ticket when possible, and leave the internal handoff state explicit for follow-up.
+Verify each result before proceeding. If an internal action fails or times out, do not resume the conversation or send a recovery message. Keep DND enabled when it succeeded, record the failed step in the note when possible, and leave the internal handoff state explicit for follow-up.

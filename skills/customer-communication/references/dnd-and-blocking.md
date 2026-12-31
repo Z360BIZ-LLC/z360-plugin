@@ -29,6 +29,6 @@ Both values are independent. If the workflow explicitly requires both, provide b
 
 1. Use the current conversation context to resolve the exact recipient identifier type and value. Do not infer an identifier from a Contact search when the conversation already supplies it, and do not guess a value.
 
-2. Use `z360-write-update-identifier-communication-status` with the exact identifier type and value and the requested boolean status. Provide at least one of `dnd_status` or `is_blocked`.
+2. Use `update-identifier-communication-status` with the exact identifier type and value and the requested boolean status. Provide at least one of `dnd_status` or `is_blocked`.
 
 3. Verify the action result. Report a status change only when the result confirms it. After a successful opt-out or block, do not send a customer-facing follow-up unless a separate policy explicitly requires one. If execution fails, stop outreach, record the confirmed failure through an appropriate internal action, and do not claim that the status changed.

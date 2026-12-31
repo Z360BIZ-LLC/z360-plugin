@@ -1,6 +1,6 @@
 ---
 name: contact-audit
-description: Build a read-only background or complete audit for a Z360 contact through the action catalog. Read this reference when an unambiguous contact_id is available and more context is needed, or when the user asks for a contact history or dossier.
+description: Build a read-only background or complete audit for a Z360 contact. Read this reference when an unambiguous contact_id is available and more context is needed, or when the user asks for a contact history or dossier.
 ---
 
 # Contact audit

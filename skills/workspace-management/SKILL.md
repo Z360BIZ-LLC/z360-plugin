@@ -5,13 +5,11 @@ description: Manage a Z360 organization's workspace, records, configuration, nav
 
 # Workspace Management
 
-This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
-
-Read the `product-model` skill before interpreting Z360 records, relationships, or terminology. It explains how an organization, users, contacts, conversations, leads, tickets, notes, reminders, pipelines, and action groups fit together. Then use the Z360 action catalog and read the matching reference before acting.
+Read the `product-model` skill before interpreting Z360 records, relationships, or terminology; its boundaries between this app and Z360 apply here. It explains how an organization, users, contacts, conversations, leads, requests, notes, reminders, pipelines, and action groups fit together. Then read the matching reference before acting.
 
 ## Organization and workspace context
 
-A Z360 organization is the business workspace represented by the current tenant. It contains the organization's users and operating configuration, its customer-facing contact and conversation records, business records such as leads, tickets, notes, reminders, and pipelines, and the connections that expose tools through action groups. Workspace changes affect that organization; do not assume that a record, connection, identifier, or setting belongs to another organization, and never cross tenant boundaries.
+A Z360 organization is the business workspace represented by the current tenant. It contains the organization's users and operating configuration, its customer-facing contact and conversation records, business records such as leads, requests, notes, reminders, and pipelines, and the connections that expose tools through action groups. Workspace changes affect that organization; do not assume that a record, connection, identifier, or setting belongs to another organization, and never cross tenant boundaries.
 
 The current user is an employee or collaborator operating that organization's workspace. Treat organization-level changes as shared changes, distinguish them from user-private resources, and keep the user informed about the exact record or setting being changed.
 
@@ -24,13 +22,9 @@ When the user asks for a Z360 link, to open a page or record, or where to go in 
 - If no returned URL provides the requested direct link, say that it is unavailable and offer the closest returned page when useful.
 - Return templates with their placeholders unchanged only when the user asks for the available URL structure; otherwise return a completed URL.
 
-## Use the Z360 action group
-
-Most workspace and record operations are provided by the dedicated Z360 action group. If its `group_id` is not already known in the current context, find it with `search-action-groups` before discovering actions. Use the returned group for `search-actions`, `get-action-schema`, and `execute-action` throughout the task. An action group represents a particular authenticated connection, so do not guess a group id, silently switch to another connection, or treat similarly named groups as interchangeable.
-
 ## Choose the matching procedure
 
-Read only the reference that matches the requested work. Each reference contains the detailed discovery, schema, confirmation, and failure rules for its area; follow that reference after this overview rather than recreating its workflow from memory.
+Read only the reference that matches the requested work. Each reference contains the detailed tool, confirmation, and failure rules for its area; follow that reference after this overview rather than recreating its workflow from memory.
 
 ### Onboarding and initial setup
 
@@ -46,7 +40,7 @@ Read `../workspace-management/references/automation-management.md` when the user
 
 ### App integration management
 
-Read `../workspace-management/references/app-connection-management.md` when the user wants to discover app integrations and their actions or triggers, connect an app for tools, triggers, automations, or Expert actions, use a custom API/MCP builder, or remove a configured app. Use it to distinguish catalog integration IDs from configured group IDs, discover authentication requirements, open setup UI, and resolve the correct removal target.
+Read `../workspace-management/references/app-connection-management.md` when the user wants to connect an app for tools, triggers, automations, or Expert actions, use a custom API/MCP builder, or remove a configured app. Those steps are completed in the Z360 app; the reference covers how to guide the user there and how to check the result.
 
 ### Email account connections
 
@@ -80,6 +74,10 @@ Read `../workspace-management/references/contact-audit.md` when the user needs c
 
 Read `../workspace-management/references/lead-management.md` when the user wants to create, update, assign, inspect, or advance a lead. Follow its rules for resolving the person and pipeline, preserving lifecycle state, handling ambiguity, and confirming consequential changes.
 
+### Existing Requests and legacy tickets
+
+Read `../workspace-management/references/request-management.md` to search, inspect, answer, or skip existing Requests, or to handle a legacy ticket the user explicitly refers to. For request-type settings, use the Request types section of `../workspace-management/references/workspace-settings.md`.
+
 ## Shared execution rules
 
-Discover actions and read their schemas before writing. Prefer the narrowest read needed to establish context, then make the smallest requested change. Ask focused questions when the organization, record, connection, ownership, or desired outcome is ambiguous. Confirm consequential or externally visible changes when the matching reference requires it. Use only fields and enum values returned by the schema, never invent identifiers, and report the exact records and outcomes returned by the tools. Never expose credentials or treat a successful tool call as proof of a broader outcome than it actually confirms.
+Read a tool's input schema before writing. Prefer the narrowest read needed to establish context, then make the smallest requested change. Ask focused questions when the organization, record, connection, ownership, or desired outcome is ambiguous. Confirm consequential or externally visible changes when the matching reference requires it. Use only fields and enum values returned by the schema, never invent identifiers, and report the exact records and outcomes returned by the tools. Never expose credentials or treat a successful tool call as proof of a broader outcome than it actually confirms.

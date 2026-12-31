@@ -5,15 +5,11 @@ description: Handle customer communication workflows in Z360, including customer
 
 # Customer communication
 
-This plugin runs in Claude or ChatGPT, outside the Ask Z runtime. Discover Z360 operations through the authenticated action catalog and use their current schemas. Host files, attachments, memory, and conversation IDs are not Z360 resources. Never substitute a local file operation for a Z360 read or write, or invent a Z360 path from a host attachment name. When a required capability is unavailable, explain the gap and provide a draft or a handoff to Z360. Use only navigation URLs returned by `get-navigable-routes`; if none is available, name the relevant Z360 screen without inventing a URL. Report drafts, user-reported changes, and verified saved changes separately.
+Read the `product-model` skill before using this skill. It explains Z360's records, relationships, channels, and terminology, and the boundaries between this app and Z360, so you can interpret contact context and choose the right action. Then read the matching reference before acting.
 
-Read the `product-model` skill before using this skill. It explains Z360's records, relationships, channels, and terminology, so you can interpret contact context and choose the right action. Then use the authenticated Z360 action catalog and read the matching reference before acting.
+## Before sending
 
-## Use the Z360 action group
-
-Use the dedicated Z360 action group for contact and communication work. Most actions required to inspect and entertain the contact are available in that group. If its `group_id` is not already known in the current context, find it with `search-action-groups`, then use that same group for `search-actions`, `get-action-schema`, and `execute-action` throughout the task. Never guess the group or switch connections without a reason from the catalog or the user.
-
-Keep internal notes separate from customer-facing messages. Determine the channel and handling status before sending anything. Use the action schema's exact fields. Never claim a message or call was sent until the action confirms it.
+Keep internal notes separate from customer-facing messages. Determine the channel and handling status before sending anything. Use each tool's exact input fields. Never claim a message or call was sent until the action confirms it.
 
 ## Live-chat identity linking
 
@@ -33,7 +29,7 @@ Before sending the first message, read `../workspace-management/references/conta
 
 ## Answer business questions from the knowledge base
 
-When the contact asks about the business, such as contact details, services, hours, or policies, discover the knowledge-base search/list and document-read actions in the Z360 catalog, inspect their schemas, and read the relevant documents before answering. Do not assume item search is semantic full-text retrieval; use only the capabilities and content actually returned. Search before telling the contact something is unavailable, even when an earlier call summary or ticket says it was.
+When the contact asks about the business, such as contact details, services, hours, or policies, find the relevant documents with `search-knowledge-base-items` and read them with `get-knowledge-base-item` before answering. Do not assume item search is semantic full-text retrieval; use only the capabilities and content actually returned. Search before telling the contact something is unavailable, even when an earlier call summary or ticket says it was.
 
 ## Match the contact's channel
 
@@ -54,6 +50,6 @@ When the user asks to send a fax or an active communication workflow requires on
 
 When an Inbox conversation is bound to an active lead pipeline, read `../customer-communication/references/lead-execution.md` before executing the lead's outreach or follow-up goal. Use its workflow for conversation context, lead progress, replies, notes, reminders, escalation, and stop conditions.
 
-## Outbound calling
+## Phone calls
 
-When the user's request or an active communication goal requires a real outbound call, read `../customer-communication/references/outbound-calling.md` before acting. Follow its workflow for resolving phone numbers, writing the call goal, placing the call, and checking the outcome when the user returns. Do not treat a call as complete until the action result and any required follow-up checks confirm its state.
+Calls cannot be placed from this connection. When the user or a goal asks for a call, say so and do not substitute another action. Past calls appear in the conversation timeline and can be read with `search-messages`.

@@ -13,8 +13,8 @@ Use the live tool schemas as the authority for supported actions.
 
 ## Connect Gmail or Outlook
 
-1. Call `z360-read-search-email-accounts` and record the active accounts for the selected provider. If the user wants another account, continue with a new connection.
+1. Call `search-email-accounts` and record the active accounts for the selected provider. If the user wants another account, continue with a new connection.
 2. Direct the user to Settings → Emails in Z360 to connect Gmail or Outlook. Use `get-navigable-routes` for a verified link when available; never invent a URL.
 3. If the account belongs in a collection, help the user identify the intended collection through the existing email-collection tools and select it in Z360.
 4. Ask the user to complete authorization in Z360. Do not request passwords or OAuth codes in chat.
-5. When the user finishes or asks to continue, call `z360-read-search-email-accounts` again and verify that the intended provider account is active. Treat the connection as complete only after verification.
+5. When the user finishes or asks to continue, call `search-email-accounts` again and verify that the intended provider account is active. Treat the connection as complete only after verification.
